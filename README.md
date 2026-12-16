@@ -1,5 +1,7 @@
 # When Reconciliation Is Not Enough
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25309284.svg)](https://doi.org/10.5281/zenodo.25309284)
+
 **A decision-aware validation benchmark for pricing-system migrations**
 
 When pricing logic moves from legacy SQL, spreadsheets and macros to a cloud data
@@ -118,4 +120,5 @@ two systems make, reconcile them, and size a random sample of records.
 
 ## Citation
 
-See `CITATION.cff`.
+See `CITATION.cff`. The DOI 10.5281/zenodo.25309284 always resolves to the latest
+version; version 1.0.0 is 10.5281/zenodo.25309285.
