@@ -1,0 +1,9 @@
+container_code,container_class,volume_value,volume_unit,minutes_per_lift,monthly_rental
+CART64,CART,64,gal,1.5,0
+CART96,CART,96,gal,1.5,0
+FL2,FRONT_LOAD,2,yd3,4.0,15
+FL4,FRONT_LOAD,4,yd3,5.0,20
+FL6,FRONT_LOAD,6,yd3,6.0,25
+FL8,FRONT_LOAD,8,yd3,7.0,30
+RO20,ROLL_OFF,20,yd3,45.0,120
+RO30,ROLL_OFF,30,yd3,50.0,140

@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, please cite it as below."
+title: "When Reconciliation Is Not Enough: A Decision-Aware Validation Benchmark for Pricing-System Migrations"
+type: software
+authors:
+  - family-names: "Song"
+    given-names: "Suying"
+    orcid: "https://orcid.org/0009-0002-1156-6432"
+version: "1.0.0"
+date-released: "2026-12-16"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - data migration
+  - validation
+  - dbt
+  - mutation analysis
+  - pricing
+  - pre-registration

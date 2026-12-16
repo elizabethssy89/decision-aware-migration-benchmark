@@ -1,0 +1,2200 @@
+ <!DOCTYPE html>
+		<html
+			class="layout layout-holy-grail   show-table-of-contents conceptual show-breadcrumb default-focus"
+			lang="en-us"
+			dir="ltr"
+			data-authenticated="false"
+			data-auth-status-determined="false"
+			data-target="docs"
+			x-ms-format-detection="none"
+		>
+			
+		<head>
+			<title>FROM clause plus JOIN, APPLY, PIVOT (T-SQL) - SQL Server | Microsoft Learn</title>
+			<meta charset="utf-8" />
+			<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+			<meta name="color-scheme" content="light dark" />
+
+			<meta name="description" content="FROM clause plus JOIN, APPLY, PIVOT (Transact-SQL)" />
+			<link rel="canonical" href="https://learn.microsoft.com/en-us/sql/t-sql/queries/from-transact-sql?view=sql-server-ver17" /> 
+
+			<!-- Non-customizable open graph and sharing-related metadata -->
+			<meta name="twitter:card" content="summary_large_image" />
+			<meta name="twitter:site" content="@MicrosoftLearn" />
+			<meta property="og:type" content="website" />
+			<meta property="og:image:alt" content="Microsoft Learn" />
+			<meta property="og:image" content="https://learn.microsoft.com/en-us/media/open-graph-image.png" />
+			<!-- Page specific open graph and sharing-related metadata -->
+			<meta property="og:title" content="FROM clause plus JOIN, APPLY, PIVOT (T-SQL) - SQL Server" />
+			<meta property="og:url" content="https://learn.microsoft.com/en-us/sql/t-sql/queries/from-transact-sql?view=sql-server-ver17" />
+			<meta property="og:description" content="FROM clause plus JOIN, APPLY, PIVOT (Transact-SQL)" />
+			<meta name="platform_id" content="96b86725-5d03-2dc5-f15b-a2ccca046649" /> <meta name="scope" content="sql" />
+			<meta name="locale" content="en-us" />
+			 
+			<meta name="uhfHeaderId" content="MSDocsHeader-DocsSQL" />
+
+			<meta name="page_type" content="conceptual" />
+
+			<!--page specific meta tags-->
+			
+
+			<!-- custom meta tags -->
+			
+		<meta name="toc_preview" content="true" />
+	
+		<meta name="feedback_system" content="Standard" />
+	
+		<meta name="feedback_product_url" content="https://feedback.azure.com/d365community/forum/04fe6ee0-3b25-ec11-b6e6-000d3a4f0da0" />
+	
+		<meta name="feedback_help_link_url" content="https://learn.microsoft.com/answers/tags/191/sql-server" />
+	
+		<meta name="feedback_help_link_type" content="get-help-at-qna" />
+	
+		<meta name="recommendations" content="true" />
+	
+		<meta name="breadcrumb_path" content="../../breadcrumb/toc.json" />
+	
+		<meta name="monikerRange" content="=azuresqldb-current || =azure-sqldw-latest || &gt;=sql-server-2017 || &gt;=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb" />
+	
+		<meta name="ms.update-cycle" content="1825-days" />
+	
+		<meta name="author" content="VanMSFT" />
+	
+		<meta name="ms.author" content="vanto" />
+	
+		<meta name="ms.reviewer" content="vanto" />
+	
+		<meta name="ms.date" content="2025-05-08T00:00:00Z" />
+	
+		<meta name="ms.service" content="sql" />
+	
+		<meta name="ms.subservice" content="t-sql" />
+	
+		<meta name="ms.topic" content="reference" />
+	
+		<meta name="ms.custom" content="ignite-2025" />
+	
+		<meta name="document_id" content="3553153e-f6bf-2bc7-288c-ee03a3ba0781" />
+	
+		<meta name="document_version_independent_id" content="b4e3cfdf-aad7-e8a6-ffd7-acba7571de5c" />
+	
+		<meta name="updated_at" content="2026-11-02T18:37:00Z" />
+	
+		<meta name="original_content_git_url" content="https://github.com/MicrosoftDocs/sql-docs-pr/blob/live/docs/t-sql/queries/from-transact-sql.md" />
+	
+		<meta name="gitcommit" content="https://github.com/MicrosoftDocs/sql-docs-pr/blob/a52ca41720ddecda8407b735a031a8559e75bf8c/docs/t-sql/queries/from-transact-sql.md" />
+	
+		<meta name="git_commit_id" content="a52ca41720ddecda8407b735a031a8559e75bf8c" />
+	
+		<meta name="monikers" content="fabric" />
+	
+		<meta name="monikers" content="azure-sqldw-latest" />
+	
+		<meta name="monikers" content="azuresqldb-current" />
+	
+		<meta name="monikers" content="azuresqldb-mi-current" />
+	
+		<meta name="monikers" content="fabric-sqldb" />
+	
+		<meta name="monikers" content="sql-server-linux-2017" />
+	
+		<meta name="monikers" content="sql-server-linux-ver15" />
+	
+		<meta name="monikers" content="sql-server-linux-ver16" />
+	
+		<meta name="monikers" content="sql-server-linux-ver17" />
+	
+		<meta name="monikers" content="sql-server-2017" />
+	
+		<meta name="monikers" content="sql-server-ver15" />
+	
+		<meta name="monikers" content="sql-server-ver16" />
+	
+		<meta name="monikers" content="sql-server-ver17" />
+	
+		<meta name="default_moniker" content="sql-server-ver17" />
+	
+		<meta name="site_name" content="Docs" />
+	
+		<meta name="depot_name" content="SQL.sql-content" />
+	
+		<meta name="schema" content="Conceptual" />
+	
+		<meta name="toc_rel" content="../../toc.json" />
+	
+		<meta name="pdf_url_template" content="https://learn.microsoft.com/pdfstore/en-us/SQL.sql-content/{branchName}{pdfName}" />
+	
+		<meta name="search.mshattr.devlang" content="tsql" />
+	
+		<meta name="word_count" content="5816" />
+	
+		<meta name="config_moniker_range" content="=azuresqldb-current || =azuresqldb-mi-current || =azure-sqldw-latest || &gt;=sql-server-2017 || &gt;=sql-server-linux-2017 || =fabric || =fabric-sqldb" />
+	
+		<meta name="asset_id" content="t-sql/queries/from-transact-sql" />
+	
+		<meta name="moniker_range_name" content="e486765f429845a8501a829bc91b5618" />
+	
+		<meta name="item_type" content="Content" />
+	
+		<meta name="source_path" content="docs/t-sql/queries/from-transact-sql.md" />
+	
+		<meta name="previous_tlsh_hash" content="FA20A4D2962C5A02FE828F0A394AB751E5E0C14FF3607D9404257B73A91A3EB34B559CF6E367BB453332019361A1908DA2EAFB29D46C767605B4786CC20C2652C76BB7FDED" />
+	
+		<meta name="github_feedback_content_git_url" content="https://github.com/MicrosoftDocs/sql-docs/blob/live/docs/t-sql/queries/from-transact-sql.md" />
+	
+		<meta name="markdown_url" content="https://learn.microsoft.com/en-us/sql/t-sql/queries/from-transact-sql?view=sql-server-ver17&amp;accept=text/markdown" />
+	 
+		<meta name="cmProducts" content="https://authoring-docs-microsoft.poolparty.biz/devrel/cbe4ca68-43ac-4375-aba5-5945a6394c20" data-source="generated" />
+	
+		<meta name="cmProducts" content="https://authoring-docs-microsoft.poolparty.biz/devrel/540ac133-a371-4dbb-8f94-28d6cc77a70b" data-source="generated" />
+	
+		<meta name="cmProducts" content="https://authoring-docs-microsoft.poolparty.biz/devrel/6ab7faaf-d791-4a26-96a2-3b11738538e7" data-source="generated" />
+	
+		<meta name="spProducts" content="https://authoring-docs-microsoft.poolparty.biz/devrel/ced846cc-6a3c-4c8f-9dfb-3de0e90e2742" data-source="generated" />
+	
+		<meta name="spProducts" content="https://authoring-docs-microsoft.poolparty.biz/devrel/60bfc045-f127-4841-9d00-ea35495a5800" data-source="generated" />
+	
+		<meta name="spProducts" content="https://authoring-docs-microsoft.poolparty.biz/devrel/302e28b0-1f09-4811-9a9b-2a72e0770581" data-source="generated" />
+	
+
+			<!-- Apply persisted/system theme before first paint to prevent wrong-theme flash when scripts are deferred. -->
+			<script id="theme-preference">
+				(function () {
+			try {
+				var stored = localStorage.getItem('theme');
+				var theme = /^(light|dark|high-contrast)$/.test(stored)
+					? stored
+					: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+				document.documentElement.classList.add('theme-' + theme);
+			} catch (e) {}
+		})();;
+			</script>
+
+			<script id="atlas-layout-preferences">
+				(function () {
+			try {
+				var state = JSON.parse(localStorage.getItem('atlas-layout-preferences') || '{}');
+				var view = state["docs-layout-persistence"] || {};
+				var excludesKey = "";
+				var blocked = {};
+				if (excludesKey) {
+					var exclusions = JSON.parse(localStorage.getItem('atlas-layout-exclusions') || '{}');
+					if (Object.prototype.hasOwnProperty.call(exclusions, excludesKey)) {
+						var scoped = exclusions[excludesKey];
+						if (scoped) {
+							if (typeof scoped === 'object') blocked = scoped;
+						}
+					}
+				}
+				var html = document.documentElement;
+				for (var c in view) {
+					if (Object.prototype.hasOwnProperty.call(blocked, c)) continue;
+					if (view[c]) html.classList.add(c);
+					else html.classList.remove(c);
+				}
+			} catch (e) {}
+		})();;
+			</script>
+
+			<!-- assets and js globals -->
+			
+			<link rel="stylesheet" href="/static/assets/0.4.03628.8415-b7c663a2/styles/site.css" />
+			
+			<script src="https://wcpstatic.microsoft.com/mscc/lib/v2/wcp-consent.js"></script>
+			<!-- Keep this URL in sync with oneDSScriptSelector in instrumentation/one-ds.ts. -->
+			<script async src="https://js.monitor.azure.com/scripts/c/ms.jsll-4.min.js"></script>
+
+			<!-- msdocs global object -->
+			<script id="msdocs-script">
+		var msDocs = {
+  "environment": {
+    "accessLevel": "online",
+    "azurePortalHostname": "portal.azure.com",
+    "reviewFeatures": false,
+    "supportLevel": "production",
+    "systemContent": true,
+    "siteName": "learn",
+    "legacyHosting": false
+  },
+  "data": {
+    "contentLocale": "en-us",
+    "contentDir": "ltr",
+    "userLocale": "en-us",
+    "userDir": "ltr",
+    "pageTemplate": "Conceptual",
+    "layoutStateStorageKey": "docs-layout-persistence",
+    "brand": "",
+    "context": {},
+    "standardFeedback": true,
+    "showFeedbackReport": false,
+    "feedbackHelpLinkType": "get-help-at-qna",
+    "feedbackHelpLinkUrl": "https://learn.microsoft.com/answers/tags/191/sql-server",
+    "feedbackSystem": "Standard",
+    "feedbackGitHubRepo": "MicrosoftDocs/sql-docs",
+    "feedbackProductUrl": "https://feedback.azure.com/d365community/forum/04fe6ee0-3b25-ec11-b6e6-000d3a4f0da0",
+    "extendBreadcrumb": false,
+    "isEditDisplayable": true,
+    "isPrivateUnauthorized": false,
+    "hideViewSource": false,
+    "isPermissioned": false,
+    "hasRecommendations": false
+  },
+  "functions": {}
+};;
+	</script>
+
+			<!-- base scripts, msdocs global should be before this -->
+			<script
+				src="/static/assets/0.4.03628.8415-b7c663a2/scripts/en-us/index-docs.js"
+				async
+			></script>
+			
+
+			<!-- json-ld -->
+			
+		<script >bazadebezolkohpepadr="120524761"</script><script type="text/javascript" src="https://learn.microsoft.com/akam/13/72f0e21"  defer></script></head>
+	
+			<body
+				id="body"
+				data-bi-name="body"
+				class="layout-body "
+				lang="en-us"
+				dir="ltr"
+			>
+				<header class="layout-body-header background-color-body-medium">
+		<div class="header-holder has-default-focus">
+			
+		<a
+			href="#main"
+			
+			style="z-index: 1070"
+			class="outline-color-text visually-hidden-until-focused position-fixed inner-focus focus-visible top-0 left-0 right-0 padding-xs text-align-center background-color-body"
+			
+		>
+			Skip to main content
+		</a>
+	
+		<a
+			href="#"
+			data-skip-to-ask-learn
+			style="z-index: 1070"
+			class="outline-color-text visually-hidden-until-focused position-fixed inner-focus focus-visible top-0 left-0 right-0 padding-xs text-align-center background-color-body"
+			hidden
+		>
+			Skip to Ask Learn chat experience
+		</a>
+	
+
+			<div hidden id="cookie-consent-holder" data-test-id="cookie-consent-container"></div>
+			<!-- Unsupported browser warning -->
+			<div
+				id="unsupported-browser"
+				style="background-color: white; color: black; padding: 16px; border-bottom: 1px solid grey;"
+				hidden
+			>
+				<div style="max-width: 800px; margin: 0 auto;">
+					<p style="font-size: 24px">This browser is no longer supported.</p>
+					<p style="font-size: 16px; margin-top: 16px;">
+						Upgrade to Microsoft Edge to take advantage of the latest features, security updates, and technical support.
+					</p>
+					<div style="margin-top: 12px;">
+						<a
+							href="https://go.microsoft.com/fwlink/p/?LinkID=2092881 "
+							style="background-color: #0078d4; border: 1px solid #0078d4; color: white; padding: 6px 12px; border-radius: 2px; display: inline-block;"
+						>
+							Download Microsoft Edge
+						</a>
+						<a
+							href="https://learn.microsoft.com/en-us/lifecycle/faq/internet-explorer-microsoft-edge"
+							style="background-color: white; padding: 6px 12px; border: 1px solid #505050; color: #171717; border-radius: 2px; display: inline-block;"
+						>
+							More info about Internet Explorer and Microsoft Edge
+						</a>
+					</div>
+				</div>
+			</div>
+			<!-- site header -->
+			<div
+				id="ms--site-header"
+				data-test-id="site-header-wrapper"
+				itemscope="itemscope"
+				itemtype="http://schema.org/Organization"
+			>
+				<div
+					id="ms--mobile-nav"
+					class="site-header display-none-tablet padding-inline-none gap-none"
+					data-bi-name="mobile-header"
+					data-test-id="mobile-header"
+				></div>
+				<div
+					id="ms--primary-nav"
+					class="site-header display-none display-flex-tablet"
+					data-bi-name="L1-header"
+					data-test-id="primary-header"
+				></div>
+				<div
+					id="ms--secondary-nav"
+					class="site-header display-none display-flex-tablet"
+					data-bi-name="L2-header"
+					data-test-id="secondary-header"
+					
+				></div>
+			</div>
+			
+		<!-- banner -->
+		<div data-banner>
+			<div id="disclaimer-holder"></div>
+			
+		</div>
+		<!-- banner end -->
+	
+		</div>
+	</header>
+				 <section
+					id="layout-body-menu"
+					class="layout-body-menu border-right display-flex background-color-body-medium"
+					data-bi-name="menu"
+			  >
+					
+		<div
+			id="left-container"
+			class="left-container display-none padding-none display-block-tablet width-full display-none-until-layout-restored"
+			data-toc-container="true"
+		>
+			<div
+				id="ms--toc-content"
+				class="padding-left-sm padding-right-none padding-bottom-sm height-full"
+			>
+				<nav
+					id="affixed-left-container"
+					class="margin-top-xxs-tablet position-sticky display-flex flex-direction-column width-full"
+					aria-label="Primary"
+					data-bi-name="left-toc"
+					role="navigation"
+				>
+					<div
+						id="ms--collapsible-toc-header"
+						class="display-flex flex-direction-row-reverse justify-content-center align-items-center margin-bottom-xxs margin-right-xxs"
+					>
+						<button
+							type="button"
+							class="button button-clear button-sm inner-focus"
+							data-collapsible-toc-toggle
+							aria-expanded="true"
+							hidden
+							aria-controls="ms--toc-content"
+							aria-label="Table of contents"
+						>
+							<span class="icon icon-mirrored-rtl" aria-hidden="true">
+								<span
+									class="docon docon-panel-left-contract display-none-layout-menu-collapsed"
+								></span>
+								<span
+									class="docon docon-panel-left-expand display-none display-inline-layout-menu-collapsed"
+								></span>
+							</span>
+						</button>
+						<div
+							id="ms--collapsible-toc-moniker-slot"
+							class="flex-grow-1 display-none-layout-menu-collapsed"
+						></div>
+					</div>
+				</nav>
+			</div>
+		</div>
+	
+			  </section>
+
+				<main
+					id="main"
+					role="main"
+					class="layout-body-main "
+					data-bi-name="content"
+					lang="en-us"
+					dir="ltr"
+				>
+					
+			<div
+		id="ms--content-header"
+		class="content-header default-focus border-bottom-none"
+		data-bi-name="content-header"
+	>
+		<div class="content-header-controls margin-xxs margin-inline-sm-tablet">
+			<button
+				type="button"
+				class="contents-button button button-sm margin-right-xxs"
+				data-bi-name="contents-expand"
+				aria-haspopup="true"
+				data-contents-button
+			>
+				<span class="icon" aria-hidden="true"><span class="docon docon-menu"></span></span>
+				<span class="contents-expand-title"> Table of contents </span>
+			</button>
+			<button
+				type="button"
+				class="ap-collapse-behavior ap-expanded button button-sm"
+				data-bi-name="ap-collapse"
+				aria-controls="action-panel"
+			>
+				<span class="icon" aria-hidden="true"><span class="docon docon-exit-mode"></span></span>
+				<span>Exit editor mode</span>
+			</button>
+		</div>
+	</div> 
+		<div
+			id="action-panel"
+			role="region"
+			aria-label="Action Panel"
+			class="action-panel"
+			tabindex="-1"
+		></div>
+	
+			<div
+				data-main-column
+				class="reading-width margin-inline-auto layout-padding padding-top-none padding-top-sm-tablet padding-bottom-sm"
+			>
+				<div>
+					
+		<div id="article-header" class="background-color-body margin-bottom-xs display-none-print">
+			<div class="display-flex align-items-center justify-content-space-between">
+				
+		<details
+			id="article-header-breadcrumbs-overflow-popover"
+			class="popover popover-left"
+			data-for="article-header-breadcrumbs"
+		>
+			<summary
+				class="button button-clear button-primary button-sm inner-focus"
+				aria-label="All breadcrumbs"
+			>
+				<span class="icon" aria-hidden="true">
+					<span class="docon docon-more"></span>
+				</span>
+			</summary>
+			<div id="article-header-breadcrumbs-overflow" class="popover-content"></div>
+		</details>
+
+		<bread-crumbs
+			id="article-header-breadcrumbs"
+			role="group"
+			aria-label="Breadcrumbs"
+			data-test-id="article-header-breadcrumbs"
+			class="overflow-hidden flex-grow-1 margin-right-sm margin-right-md-tablet margin-right-lg-desktop margin-left-negative-xxs padding-left-xxs"
+		></bread-crumbs>
+	 
+		<div
+			id="article-header-page-actions"
+			class="opacity-none margin-left-auto display-flex flex-wrap-no-wrap align-items-stretch"
+		>
+			
+		<button
+			class="button button-sm border-none inner-focus display-none-tablet flex-shrink-0 "
+			data-bi-name="ask-learn-assistant-entry"
+			data-test-id="ask-learn-assistant-modal-entry-mobile"
+			data-ask-learn-modal-entry
+			
+			type="button"
+			style="min-width: max-content;"
+			aria-expanded="false"
+			aria-label="Ask Learn"
+			hidden
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-chat-sparkle-fill gradient-ask-learn-logo"></span>
+			</span>
+		</button>
+		<button
+			class="button button-sm display-none display-inline-flex-tablet display-none-desktop flex-shrink-0 margin-right-xxs border-color-ask-learn "
+			data-bi-name="ask-learn-assistant-entry"
+			
+			data-test-id="ask-learn-assistant-modal-entry-tablet"
+			data-ask-learn-modal-entry
+			type="button"
+			style="min-width: max-content;"
+			aria-expanded="false"
+			hidden
+		>
+			<span class="icon font-size-lg" aria-hidden="true">
+				<span class="docon docon-chat-sparkle-fill gradient-ask-learn-logo"></span>
+			</span>
+			<span>Ask Learn</span>
+		</button>
+		<button
+			class="button button-sm display-none flex-shrink-0 display-inline-flex-desktop margin-right-xxs border-color-ask-learn "
+			data-bi-name="ask-learn-assistant-entry"
+			
+			data-test-id="ask-learn-assistant-flyout-entry"
+			data-ask-learn-flyout-entry
+			data-flyout-button="toggle"
+			type="button"
+			style="min-width: max-content;"
+			aria-expanded="false"
+			aria-controls="ask-learn-flyout"
+			hidden
+		>
+			<span class="icon font-size-lg" aria-hidden="true">
+				<span class="docon docon-chat-sparkle-fill gradient-ask-learn-logo"></span>
+			</span>
+			<span>Ask Learn</span>
+		</button>
+	 
+
+			<details class="popover popover-right" id="article-header-page-actions-overflow">
+				<summary
+					class="justify-content-flex-start button button-clear button-sm button-primary inner-focus"
+					aria-label="More actions"
+					aria-expanded="false"
+					title="More actions"
+				>
+					<span class="icon" aria-hidden="true">
+						<span class="docon docon-more-vertical"></span>
+					</span>
+				</summary>
+				<div class="popover-content">
+					
+		<button
+			type="button"
+			id="ms--focus-mode-button"
+			data-focus-mode
+			data-bi-name="focus-mode-entry"
+			data-page-action-item="overflow-all"
+			data-popover-close
+			class="button button-clear button-sm button-block justify-content-flex-start text-align-left inner-focus display-none display-inline-flex-tablet"
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-glasses"></span>
+			</span>
+			<span>Reading mode</span>
+		</button>
+	 
+		<button
+			data-page-action-item="overflow-mobile"
+			type="button"
+			class="display-block-layout-menu-collapsed button-block button-sm inner-focus button button-clear display-none-tablet justify-content-flex-start text-align-left"
+			data-bi-name="contents-expand"
+			data-contents-button
+			data-popover-close
+		>
+			<span class="icon" aria-hidden="true"
+				><span class="docon docon-editor-list-bullet"></span
+			></span>
+			<span class="contents-expand-title">Table of contents</span>
+		</button>
+	 
+		<a
+			id="lang-link-overflow"
+			class="button-sm inner-focus button button-clear button-block justify-content-flex-start text-align-left"
+			data-bi-name="language-toggle"
+			data-page-action-item="overflow-all"
+			data-check-hidden="true"
+			data-read-in-link
+			href="#"
+			hidden
+		>
+			<span class="icon" aria-hidden="true" data-read-in-link-icon>
+				<span class="docon docon-locale-globe"></span>
+			</span>
+			<span data-read-in-link-text>Read in English</span>
+		</a>
+	
+					
+		<button
+			type="button"
+			class="collection button button-clear button-sm button-block justify-content-flex-start text-align-left inner-focus"
+			data-list-type="collection"
+			data-bi-name="collection"
+			data-page-action-item="overflow-all"
+			data-check-hidden="true"
+			data-popover-close
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-circle-addition"></span>
+			</span>
+			<span class="collection-status">Add</span>
+		</button>
+	 
+		<button
+			type="button"
+			class="collection button button-block button-clear button-sm justify-content-flex-start text-align-left inner-focus"
+			data-list-type="plan"
+			data-bi-name="plan"
+			data-page-action-item="overflow-all"
+			data-check-hidden="true"
+			data-popover-close
+			hidden
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-circle-addition"></span>
+			</span>
+			<span class="plan-status">Add to Plans</span>
+		</button>
+	 
+					
+		<a
+			data-contenteditbtn
+			class="button button-clear button-block button-sm inner-focus justify-content-flex-start text-align-left text-decoration-none"
+			data-bi-name="edit"
+			data-page-action-item="overflow-all"
+			data-check-hidden="true"
+			
+			href="https://github.com/MicrosoftDocs/sql-docs/blob/live/docs/t-sql/queries/from-transact-sql.md"
+			data-original_content_git_url="https://github.com/MicrosoftDocs/sql-docs-pr/blob/live/docs/t-sql/queries/from-transact-sql.md"
+			data-original_content_git_url_template="{repo}/blob/{branch}/docs/t-sql/queries/from-transact-sql.md"
+			data-pr_repo=""
+			data-pr_branch=""
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-edit-outline"></span>
+			</span>
+			<span>Edit</span>
+		</a>
+	  
+		<hr class="margin-block-xxs" />
+		
+				<button
+					class="button button-block button-clear button-sm justify-content-flex-start text-align-left inner-focus"
+					type="button"
+					data-bi-name="copy-markdown"
+					data-page-action-item="overflow-all"
+					data-copy-markdown
+					data-copy-state="idle"
+					data-check-hidden="true"
+				>
+					<span class="icon color-primary" aria-hidden="true">
+						<span data-show-when="idle" class="docon docon-code-lang"></span>
+						<span data-show-when="loading" class="loader" hidden></span>
+						<span data-show-when="success" class="docon docon-check-mark" hidden></span>
+					</span>
+					<span>Copy Markdown</span>
+				</button>
+		   
+				<button
+					class="button button-block button-clear button-sm justify-content-flex-start text-align-left inner-focus"
+					type="button"
+					data-bi-name="print"
+					data-page-action-item="overflow-all"
+					data-popover-close
+					data-print-page
+					data-check-hidden="true"
+				>
+					<span class="icon color-primary" aria-hidden="true">
+						<span class="docon docon-print"></span>
+					</span>
+					<span>Print</span>
+				</button>
+		  
+	
+				</div>
+			</details>
+		</div>
+	
+			</div>
+		</div>
+	  
+		<!-- privateUnauthorizedTemplate is hidden by default -->
+		<div unauthorized-private-section data-bi-name="permission-content-unauthorized-private" hidden>
+			<hr class="hr margin-top-xs margin-bottom-sm" />
+			<div class="notification notification-info">
+				<div class="notification-content">
+					<p class="margin-top-none notification-title">
+						<span class="icon" aria-hidden="true"
+							><span class="docon docon-exclamation-circle-solid"></span
+						></span>
+						<span>Note</span>
+					</p>
+					<p class="margin-top-none authentication-determined not-authenticated">
+						Access to this page requires authorization. You can try <a class="docs-sign-in" href="#" data-bi-name="permission-content-sign-in">signing in</a> or <a  class="docs-change-directory" data-bi-name="permisson-content-change-directory">changing directories</a>.
+					</p>
+					<p class="margin-top-none authentication-determined authenticated">
+						Access to this page requires authorization. You can try <a class="docs-change-directory" data-bi-name="permisson-content-change-directory">changing directories</a>.
+					</p>
+				</div>
+			</div>
+		</div>
+	
+					<div class="content"><h1 id="from-clause-plus-join-apply-pivot-transact-sql">FROM clause plus JOIN, APPLY, PIVOT (Transact-SQL)</h1></div>
+					
+		<div
+			id="article-metadata"
+			data-bi-name="article-metadata"
+			data-test-id="article-metadata"
+			class="page-metadata-container display-flex gap-xxs justify-content-space-between align-items-center flex-wrap-wrap"
+		>
+			 
+				<div
+					id="user-feedback"
+					class="margin-block-xxs display-none display-none-print"
+					hidden
+					data-hide-on-archived
+				>
+					
+		<button
+			id="user-feedback-button"
+			data-test-id="conceptual-feedback-button"
+			class="button button-sm button-clear button-primary display-none"
+			type="button"
+			data-bi-name="user-feedback-button"
+			data-user-feedback-button
+			hidden
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-like"></span>
+			</span>
+			<span>Feedback</span>
+		</button>
+	
+				</div>
+		  
+		</div>
+	 
+		<div data-id="ai-summary" class="display-none-print">
+			<div id="ms--ai-summary-cta" class="margin-top-xs display-flex align-items-center">
+				<span class="icon" aria-hidden="true">
+					<span class="docon docon-sparkle-fill gradient-text-vivid"></span>
+				</span>
+				<button
+					id="ms--ai-summary"
+					type="button"
+					class="tag tag-sm tag-suggestion margin-left-xxs"
+					data-test-id="ai-summary-cta"
+					data-bi-name="ai-summary-cta"
+					data-an="ai-summary"
+				>
+					<span class="ai-summary-cta-text">
+						Summarize this article for me
+					</span>
+				</button>
+			</div>
+			<!-- Slot where the client will render the summary card after the user clicks the CTA -->
+			<div id="ms--ai-summary-header" class="margin-top-xs"></div>
+		</div>
+	 
+		<nav
+			id="center-doc-outline"
+			class="doc-outline display-none-desktop display-none-print margin-bottom-sm"
+			data-bi-name="intopic toc"
+			aria-label="In this article"
+		>
+			<h2 id="ms--in-this-article" class="title is-6 margin-block-xs">
+				In this article
+			</h2>
+		</nav>
+	 <div class="content"><p><strong>Applies to:</strong> <img src="../../includes/media/yes-icon.svg?view=sql-server-ver17" role="presentation" data-linktype="relative-path">
+ SQL Server 2016 (13.x) and later versions <img src="../../includes/media/yes-icon.svg?view=sql-server-ver17" role="presentation" data-linktype="relative-path">
+ <a href="../../sql-server/sql-docs-navigation-guide?view=sql-server-ver17#applies-to" data-linktype="relative-path">Azure SQL Database</a> <img src="../../includes/media/yes-icon.svg?view=sql-server-ver17" role="presentation" data-linktype="relative-path">
+ <a href="../../sql-server/sql-docs-navigation-guide?view=sql-server-ver17#applies-to" data-linktype="relative-path">Azure SQL Managed Instance</a> <img src="../../includes/media/yes-icon.svg?view=sql-server-ver17" role="presentation" data-linktype="relative-path">
+ <a href="../../sql-server/sql-docs-navigation-guide?view=sql-server-ver17#applies-to" data-linktype="relative-path">Azure Synapse Analytics</a> <img src="../../includes/media/yes-icon.svg?view=sql-server-ver17" role="presentation" data-linktype="relative-path">
+ <a href="../../sql-server/sql-docs-navigation-guide?view=sql-server-ver17#applies-to" data-linktype="relative-path">SQL analytics endpoint in Microsoft Fabric</a> <img src="../../includes/media/yes-icon.svg?view=sql-server-ver17" role="presentation" data-linktype="relative-path">
+ <a href="../../sql-server/sql-docs-navigation-guide?view=sql-server-ver17#applies-to" data-linktype="relative-path">Warehouse in Microsoft Fabric</a> <img src="../../includes/media/yes-icon.svg?view=sql-server-ver17" role="presentation" data-linktype="relative-path">
+ <a href="../../sql-server/sql-docs-navigation-guide?view=sql-server-ver17#applies-to" data-linktype="relative-path">SQL database in Microsoft Fabric</a></p>
+<p>In Transact-SQL, the FROM clause is available on the following statements:</p>
+<ul>
+<li><a href="../statements/delete-transact-sql?view=sql-server-ver17" data-linktype="relative-path">DELETE</a></li>
+<li><a href="update-transact-sql?view=sql-server-ver17" data-linktype="relative-path">UPDATE</a></li>
+<li><a href="select-transact-sql?view=sql-server-ver17" data-linktype="relative-path">SELECT</a></li>
+</ul>
+<p>The FROM clause is usually required on the SELECT statement. The exception is when no table columns are listed, and the only items listed are literals or variables or arithmetic expressions.</p>
+<p>This article also discusses the following keywords that can be used on the FROM clause:</p>
+<ul>
+<li><a href="../../relational-databases/performance/joins?view=sql-server-ver17" data-linktype="relative-path">JOIN</a></li>
+<li>APPLY</li>
+<li><a href="from-using-pivot-and-unpivot?view=sql-server-ver17" data-linktype="relative-path">PIVOT</a></li>
+</ul>
+<p><img src="../../includes/media/topic-link-icon.svg?view=sql-server-ver17" role="presentation" data-linktype="relative-path">
+ <a href="../language-elements/transact-sql-syntax-conventions-transact-sql?view=sql-server-ver17" data-linktype="relative-path">Transact-SQL syntax conventions</a></p>
+<h2 id="syntax">Syntax</h2>
+<p>Syntax for SQL Server, Azure SQL Database, and SQL database in Fabric:</p>
+<pre><code class="lang-syntaxsql">[ FROM { &lt;table_source&gt; } [ , ...n ] ]
+&lt;table_source&gt; ::=
+{
+    table_or_view_name [ FOR SYSTEM_TIME &lt;system_time&gt; ] [ [ AS ] table_alias ]
+        [ &lt;tablesample_clause&gt; ]
+        [ WITH ( &lt; table_hint &gt; [ [ , ] ...n ] ) ]
+    | rowset_function [ [ AS ] table_alias ]
+        [ ( bulk_column_alias [ , ...n ] ) ]
+    | user_defined_function [ [ AS ] table_alias ]
+    | OPENXML &lt;openxml_clause&gt;
+    | derived_table [ [ AS ] table_alias ] [ ( column_alias [ , ...n ] ) ]
+    | &lt;joined_table&gt;
+    | &lt;pivoted_table&gt;
+    | &lt;unpivoted_table&gt;
+    | @variable [ [ AS ] table_alias ]
+    | @variable.function_call ( expression [ , ...n ] )
+        [ [ AS ] table_alias ] [ (column_alias [ , ...n ] ) ]
+}
+&lt;tablesample_clause&gt; ::=
+    TABLESAMPLE [ SYSTEM ] ( sample_number [ PERCENT | ROWS ] )
+        [ REPEATABLE ( repeat_seed ) ]
+
+&lt;joined_table&gt; ::=
+{
+    &lt;table_source&gt; &lt;join_type&gt; &lt;table_source&gt; ON &lt;search_condition&gt;
+    | &lt;table_source&gt; CROSS JOIN &lt;table_source&gt;
+    | left_table_source { CROSS | OUTER } APPLY right_table_source
+    | [ ( ] &lt;joined_table&gt; [ ) ]
+}
+&lt;join_type&gt; ::=
+    [ { INNER | { { LEFT | RIGHT | FULL } [ OUTER ] } } [ &lt;join_hint&gt; ] ]
+    JOIN
+
+&lt;pivoted_table&gt; ::=
+    table_source PIVOT &lt;pivot_clause&gt; [ [ AS ] table_alias ]
+
+&lt;pivot_clause&gt; ::=
+        ( aggregate_function ( value_column [ [ , ] ...n ] )
+        FOR pivot_column
+        IN ( &lt;column_list&gt; )
+    )
+
+&lt;unpivoted_table&gt; ::=
+    table_source UNPIVOT &lt;unpivot_clause&gt; [ [ AS ] table_alias ]
+
+&lt;unpivot_clause&gt; ::=
+    ( value_column FOR pivot_column IN ( &lt;column_list&gt; ) )
+
+&lt;column_list&gt; ::=
+    column_name [ , ...n ]
+
+&lt;system_time&gt; ::=
+{
+      AS OF &lt;date_time&gt;
+    | FROM &lt;start_date_time&gt; TO &lt;end_date_time&gt;
+    | BETWEEN &lt;start_date_time&gt; AND &lt;end_date_time&gt;
+    | CONTAINED IN (&lt;start_date_time&gt; , &lt;end_date_time&gt;)
+    | ALL
+}
+
+    &lt;date_time&gt;::=
+        &lt;date_time_literal&gt; | @date_time_variable
+
+    &lt;start_date_time&gt;::=
+        &lt;date_time_literal&gt; | @date_time_variable
+
+    &lt;end_date_time&gt;::=
+        &lt;date_time_literal&gt; | @date_time_variable
+</code></pre>
+<p>Syntax for Azure Synapse Analytics:</p>
+<pre><code class="lang-syntaxsql">FROM { &lt;table_source&gt; [ , ...n ] }
+
+&lt;table_source&gt; ::=
+{
+    [ database_name . [ schema_name ] . | schema_name . ] table_or_view_name [ AS ] table_or_view_alias
+    [ &lt;tablesample_clause&gt; ]
+    | derived_table [ AS ] table_alias [ ( column_alias [ , ...n ] ) ]
+    | &lt;joined_table&gt;
+}
+
+&lt;tablesample_clause&gt; ::=
+    TABLESAMPLE ( sample_number [ PERCENT ] ) -- Azure Synapse Analytics Dedicated SQL pool only
+
+&lt;joined_table&gt; ::=
+{
+    &lt;table_source&gt; &lt;join_type&gt; &lt;table_source&gt; ON search_condition
+    | &lt;table_source&gt; CROSS JOIN &lt;table_source&gt;
+    | left_table_source { CROSS | OUTER } APPLY right_table_source
+    | [ ( ] &lt;joined_table&gt; [ ) ]
+}
+
+&lt;join_type&gt; ::=
+    [ INNER ] [ &lt;join_hint&gt; ] JOIN
+    | LEFT  [ OUTER ] JOIN
+    | RIGHT [ OUTER ] JOIN
+    | FULL  [ OUTER ] JOIN
+
+&lt;join_hint&gt; ::=
+    REDUCE
+    | REPLICATE
+    | REDISTRIBUTE
+</code></pre>
+<p>Syntax for Microsoft Fabric Data Warehouse:</p>
+<pre><code class="lang-syntaxsql">FROM { &lt;table_source&gt; [ , ...n ] }
+
+&lt;table_source&gt; ::=
+{
+    [ database_name . [ schema_name ] . | schema_name . ] table_or_view_name [ AS ] table_or_view_alias
+    | derived_table [ AS ] table_alias [ ( column_alias [ , ...n ] ) ]
+    | &lt;joined_table&gt;
+}
+
+&lt;joined_table&gt; ::=
+{
+    &lt;table_source&gt; &lt;join_type&gt; &lt;table_source&gt; ON search_condition
+    | &lt;table_source&gt; CROSS JOIN &lt;table_source&gt;
+    | left_table_source { CROSS | OUTER } APPLY right_table_source
+    | [ ( ] &lt;joined_table&gt; [ ) ]
+}
+
+&lt;join_type&gt; ::=
+    [ INNER ] [ &lt;join_hint&gt; ] JOIN
+    | LEFT  [ OUTER ] JOIN
+    | RIGHT [ OUTER ] JOIN
+    | FULL  [ OUTER ] JOIN
+
+&lt;join_hint&gt; ::=
+    REDUCE
+    | REPLICATE
+    | REDISTRIBUTE
+</code></pre>
+<h2 id="arguments">Arguments</h2>
+<h4 id="table_source">&lt;table_source&gt;</h4>
+<p>Specifies a table, view, table variable, or derived table source, with or without an alias, to use in the Transact-SQL statement. Up to 256 table sources can be used in a statement, although the limit varies depending on available memory and the complexity of other expressions in the query. Individual queries may not support up to 256 table sources.</p>
+<div class="NOTE">
+<p>Note</p>
+<p>Query performance may suffer with lots of tables referenced in a query. Compilation and optimization time is also affected by additional factors. These include the presence of indexes and indexed views on each &lt;table_source&gt; and the size of the &lt;select_list&gt; in the SELECT statement.</p>
+</div>
+<p>The order of table sources after the FROM keyword doesn't affect the result set that is returned. SQL Server returns errors when duplicate names appear in the FROM clause.</p>
+<h4 id="table_or_view_name"><em>table_or_view_name</em></h4>
+<p>The name of a table or view.</p>
+<p>If the table or view exists in another database on the same instance of SQL Server, use a fully qualified name in the form <em>database</em>.<em>schema</em>.<em>object_name</em>.</p>
+<p>If the table or view exists outside the instance of SQL Server, use a four-part name in the form <em>linked_server</em>.<em>catalog</em>.<em>schema</em>.<em>object</em>. For more information, see <a href="../../relational-databases/system-stored-procedures/sp-addlinkedserver-transact-sql?view=sql-server-ver17" data-linktype="relative-path">sp_addlinkedserver (Transact-SQL)</a>. A four-part name that is constructed by using the <a href="../functions/opendatasource-transact-sql?view=sql-server-ver17" data-linktype="relative-path">OPENDATASOURCE</a> function as the server part of the name can also be used to specify the remote table source. When OPENDATASOURCE is specified, <em>database_name</em> and <em>schema_name</em> may not apply to all data sources and is subject to the capabilities of the OLE DB provider that accesses the remote object.</p>
+<h4 id="as-table_alias">[AS] <em>table_alias</em></h4>
+<p>An alias for <em>table_source</em> that can be used either for convenience or to distinguish a table or view in a self-join or subquery. An alias is frequently a shortened table name used to refer to specific columns of the tables in a join. If the same column name exists in more than one table in the join, SQL Server may require that the column name is qualified by a table name, view name, or alias to distinguish these columns. The table name can't be used if an alias is defined.</p>
+<p>When a derived table, rowset or table-valued function, or operator clause (such as PIVOT or UNPIVOT) is used, the required <em>table_alias</em> at the end of the clause is the associated table name for all columns, including grouping columns, returned.</p>
+<h4 id="with-table_hint-">WITH (&lt;table_hint&gt; )</h4>
+<p>Specifies that the query optimizer uses an optimization or locking strategy with this table and for this statement. For more information, see <a href="hints-transact-sql-table?view=sql-server-ver17" data-linktype="relative-path">Table Hints (Transact-SQL)</a>.</p>
+<h4 id="rowset_function"><em>rowset_function</em></h4>
+<p><strong>Applies to</strong>: SQL Server and SQL Database.</p>
+<p>Specifies one of the rowset functions, such as OPENROWSET, which returns an object that can be used instead of a table reference. For more information about a list of rowset functions, see <a href="../functions/opendatasource-transact-sql?view=sql-server-ver17" data-linktype="relative-path">Rowset Functions (Transact-SQL)</a>.</p>
+<p>Using the OPENROWSET and OPENQUERY functions to specify a remote object depends on the capabilities of the OLE DB provider that accesses the object.</p>
+<h4 id="bulk_column_alias"><em>bulk_column_alias</em></h4>
+<p><strong>Applies to</strong>: SQL Server and SQL Database.</p>
+<p>An optional alias to replace a column name in the result set. Column aliases are allowed only in SELECT statements that use the OPENROWSET function with the BULK option. When you use <em>bulk_column_alias</em>, specify an alias for every table column in the same order as the columns in the file.</p>
+<div class="NOTE">
+<p>Note</p>
+<p>This alias overrides the NAME attribute in the COLUMN elements of an XML format file, if present.</p>
+</div>
+<h4 id="user_defined_function"><em>user_defined_function</em></h4>
+<p>Specifies a table-valued function.</p>
+<h4 id="openxml-openxml_clause">OPENXML &lt;openxml_clause&gt;</h4>
+<p><strong>Applies to</strong>: SQL Server and SQL Database.</p>
+<p>Provides a rowset view over an XML document. For more information, see <a href="../functions/openxml-transact-sql?view=sql-server-ver17" data-linktype="relative-path">OPENXML (Transact-SQL)</a>.</p>
+<h4 id="derived_table"><em>derived_table</em></h4>
+<p>A subquery that retrieves rows from the database. <em>derived_table</em> is used as input to the outer query.</p>
+<p><em>derived_table</em> can use the Transact-SQL table value constructor feature to specify multiple rows. For example, <code>SELECT * FROM (VALUES (1, 2), (3, 4), (5, 6), (7, 8), (9, 10) ) AS MyTable(a, b);</code>. For more information, see <a href="table-value-constructor-transact-sql?view=sql-server-ver17" data-linktype="relative-path">Table Value Constructor (Transact-SQL)</a>.</p>
+<h4 id="column_alias"><em>column_alias</em></h4>
+<p>An optional alias to replace a column name in the result set of the derived table. Include one column alias for each column in the select list, and enclose the complete list of column aliases in parentheses.</p>
+<h4 id="table_or_view_name-for-system_time-system_time"><em>table_or_view_name</em> FOR SYSTEM_TIME &lt;system_time&gt;</h4>
+<p><strong>Applies to</strong>: SQL Server 2016 (13.x) and later versions, and SQL Database.</p>
+<p>Specifies that a specific version of data is returned from the specified temporal table and its linked system-versioned history table</p>
+<h4 id="tablesample-clause">TABLESAMPLE clause</h4>
+<p><strong>Applies to</strong>: SQL Server, Azure SQL Database, Azure SQL Managed Instance, and Azure Synapse Analytics dedicated SQL pools</p>
+<p>Specifies that a sample of data from the table is returned. The sample may be approximate. This clause can be used on any primary or joined table in a SELECT or UPDATE statement. TABLESAMPLE can't be specified with views.</p>
+<h4 id="system">SYSTEM</h4>
+<p>An implementation-dependent sampling method specified by ISO standards. In SQL Server, Azure SQL Database, and Azure SQL Managed Instance, this is the only sampling method available and is applied by default. SYSTEM applies a page-based sampling method in which a random set of pages from the table is chosen for the sample, and all the rows on those pages are returned as the sample subset.</p>
+<p>When using SYSTEM, rows might be read under the READ UNCOMMITTED <a href="../statements/set-transaction-isolation-level-transact-sql?view=sql-server-ver17#read-uncommitted" data-linktype="relative-path">transaction isolation level</a>.</p>
+<h4 id="sample_number"><em>sample_number</em></h4>
+<p>An exact or approximate constant numeric expression that represents the percent or number of rows. When specified with PERCENT, <em>sample_number</em> is implicitly converted to a <strong>float</strong> value; otherwise, it is converted to <strong>bigint</strong>. PERCENT is the default.</p>
+<h4 id="percent">PERCENT</h4>
+<p>Specifies that a <em>sample_number</em> percent of the rows of the table should be retrieved from the table. When PERCENT is specified, SQL Server returns an approximate of the percent specified. When PERCENT is specified the <em>sample_number</em> expression must evaluate to a value from 0 to 100.</p>
+<h4 id="rows">ROWS</h4>
+<p>Specifies that approximately <em>sample_number</em> of rows are retrieved. When ROWS is specified, SQL Server returns an approximation of the number of rows specified. When ROWS is specified, the <em>sample_number</em> expression must evaluate to an integer value greater than zero.</p>
+<h4 id="repeatable">REPEATABLE</h4>
+<p>Indicates that the selected sample can be returned again. When specified with the same <em>repeat_seed</em> value, SQL Server returns the same subset of rows as long as no changes have been made to any rows in the table. When specified with a different <em>repeat_seed</em> value, SQL Server will likely return some different sample of the rows in the table. The following actions to the table are considered changes: insert, update, delete, index rebuild or defragmentation, and database restore or attach.</p>
+<h4 id="repeat_seed"><em>repeat_seed</em></h4>
+<p>A constant integer expression used by SQL Server to generate a random number. <em>repeat_seed</em> is <strong>bigint</strong>. If <em>repeat_seed</em> isn't specified, SQL Server assigns a value at random. For a specific <em>repeat_seed</em> value, the sampling result is always the same if no changes have been applied to the table. The <em>repeat_seed</em> expression must evaluate to an integer greater than zero.</p>
+<h3 id="joined-table">Joined table</h3>
+<p>A joined table is a result set that is the product of two or more tables. For multiple joins, use parentheses to change the natural order of the joins.</p>
+<h3 id="join-type">Join type</h3>
+<p>Specifies the type of join operation.</p>
+<h4 id="inner">INNER</h4>
+<p>Specifies all matching pairs of rows are returned. Discards unmatched rows from both tables. When no join type is specified, this is the default.</p>
+<h4 id="full--outer-">FULL [ OUTER ]</h4>
+<p>Specifies that a row from either the left or right table that doesn't meet the join condition is included in the result set, and output columns that correspond to the other table are set to NULL. This is in addition to all rows typically returned by the INNER JOIN.</p>
+<h4 id="left--outer-">LEFT [ OUTER ]</h4>
+<p>Specifies that all rows from the left table not meeting the join condition are included in the result set, and output columns from the other table are set to NULL in addition to all rows returned by the inner join.</p>
+<h4 id="right--outer-">RIGHT [ OUTER ]</h4>
+<p>Specifies all rows from the right table not meeting the join condition are included in the result set, and output columns that correspond to the other table are set to NULL, in addition to all rows returned by the inner join.</p>
+<h3 id="join-hint">Join hint</h3>
+<p>For SQL Server and SQL Database, specifies that the SQL Server query optimizer uses one join hint, or execution algorithm, per join specified in the query FROM clause. For more information, see <a href="hints-transact-sql-join?view=sql-server-ver17" data-linktype="relative-path">Join Hints (Transact-SQL)</a>.</p>
+<p>For Azure Synapse Analytics and Microsoft Fabric Data Warehouse, these join hints apply to <code>INNER</code> joins on two distribution incompatible columns. They can improve query performance by restricting the amount of data movement that occurs during query processing.</p>
+<p>For more information on <code>REDUCE</code>, <code>REPLICATE</code>, and <code>REDISTRIBUTE</code>, see <a href="hints-transact-sql-join?view=sql-server-ver17" data-linktype="relative-path">Join hints (Transact-SQL)</a>.</p>
+<h4 id="join">JOIN</h4>
+<p>Indicates that the specified join operation should occur between the specified table sources or views.</p>
+<h4 id="on-search_condition">ON &lt;search_condition&gt;</h4>
+<p>Specifies the condition on which the join is based. The condition can specify any predicate, although columns and comparison operators are frequently used, for example:</p>
+<pre><code class="lang-sql">SELECT p.ProductID,
+    v.BusinessEntityID
+FROM Production.Product AS p
+INNER JOIN Purchasing.ProductVendor AS v
+    ON (p.ProductID = v.ProductID);
+</code></pre>
+<p>When the condition specifies columns, the columns don't have to have the same name or same data type; however, if the data types aren't the same, they must be either compatible or types that SQL Server can implicitly convert. If the data types can't be implicitly converted, the condition must explicitly convert the data type by using the CONVERT function.</p>
+<p>There can be predicates that involve only one of the joined tables in the ON clause. Such predicates also can be in the WHERE clause in the query. Although the placement of such predicates doesn't make a difference for INNER joins, they might cause a different result when OUTER joins are involved. This is because the predicates in the ON clause are applied to the table before the join, whereas the WHERE clause is semantically applied to the result of the join.</p>
+<p>For more information about search conditions and predicates, see <a href="search-condition-transact-sql?view=sql-server-ver17" data-linktype="relative-path">Search Condition (Transact-SQL)</a>.</p>
+<h4 id="cross-join">CROSS JOIN</h4>
+<p>Specifies the cross-product of two tables. Returns the same rows as if no WHERE clause was specified in an old-style, non-SQL-92-style join.</p>
+<h4 id="left_table_source--cross--outer--apply-right_table_source"><em>left_table_source</em> { CROSS | OUTER } APPLY <em>right_table_source</em></h4>
+<p>Specifies that the <em>right_table_source</em> of the APPLY operator is evaluated against every row of the <em>left_table_source</em>. This functionality is useful when the <em>right_table_source</em> contains a table-valued function that takes column values from the <em>left_table_source</em> as one of its arguments.</p>
+<p>Either CROSS or OUTER must be specified with APPLY. When CROSS is specified, no rows are produced when the <em>right_table_source</em> is evaluated against a specified row of the <em>left_table_source</em> and returns an empty result set.</p>
+<p>When OUTER is specified, one row is produced for each row of the <em>left_table_source</em> even when the <em>right_table_source</em> evaluates against that row and returns an empty result set.</p>
+<p>For more information, see the <a href="#remarks" data-linktype="self-bookmark">Remarks</a> section.</p>
+<h4 id="left_table_source"><em>left_table_source</em></h4>
+<p>A table source as defined in the previous argument. For more information, see the Remarks section.</p>
+<h4 id="right_table_source"><em>right_table_source</em></h4>
+<p>A table source as defined in the previous argument. For more information, see the Remarks section.</p>
+<h3 id="pivot-clause">PIVOT clause</h3>
+<h4 id="table_source-pivot-pivot_clause"><em>table_source</em> PIVOT &lt;pivot_clause&gt;</h4>
+<p>Specifies that the <em>table_source</em> is pivoted based on the <em>pivot_column</em>. <em>table_source</em> is a table or table expression. The output is a table that contains all columns of the <em>table_source</em> except the <em>pivot_column</em> and <em>value_column</em>. The columns of the <em>table_source</em>, except the <em>pivot_column</em> and <em>value_column</em>, are called the grouping columns of the pivot operator. For more information about PIVOT and UNPIVOT, see <a href="from-using-pivot-and-unpivot?view=sql-server-ver17" data-linktype="relative-path">Using PIVOT and UNPIVOT</a>.</p>
+<p>PIVOT performs a grouping operation on the input table with regard to the grouping columns and returns one row for each group. Additionally, the output contains one column for each value specified in the <em>column_list</em> that appears in the <em>pivot_column</em> of the <em>input_table</em>.</p>
+<p>For more information, see the Remarks section that follows.</p>
+<h4 id="aggregate_function"><em>aggregate_function</em></h4>
+<p>A system or user-defined aggregate function that accepts one or more inputs. The aggregate function should be invariant to null values. An aggregate function invariant to null values doesn't consider null values in the group while it is evaluating the aggregate value.</p>
+<p>The COUNT(*) system aggregate function isn't allowed.</p>
+<h4 id="value_column"><em>value_column</em></h4>
+<p>The value column of the PIVOT operator. When used with UNPIVOT, <em>value_column</em> can't be the name of an existing column in the input <em>table_source</em>.</p>
+<h4 id="for-pivot_column">FOR <em>pivot_column</em></h4>
+<p>The pivot column of the PIVOT operator. <em>pivot_column</em> must be of a type implicitly or explicitly convertible to <strong>nvarchar()</strong>. This column can't be <strong>image</strong> or <strong>rowversion</strong>.</p>
+<p>When UNPIVOT is used, <em>pivot_column</em> is the name of the output column that becomes narrowed from the <em>table_source</em>. There can't be an existing column in <em>table_source</em> with that name.</p>
+<h4 id="in--column_list-">IN ( <em>column_list</em> )</h4>
+<p>In the PIVOT clause, lists the values in the <em>pivot_column</em> that becomes the column names of the output table. The list can't specify any column names that already exist in the input <em>table_source</em> that is being pivoted.</p>
+<p>In the UNPIVOT clause, lists the columns in <em>table_source</em> that is narrowed into a single <em>pivot_column</em>.</p>
+<h4 id="table_alias"><em>table_alias</em></h4>
+<p>The alias name of the output table. <em>pivot_table_alias</em> must be specified.</p>
+<h4 id="unpivot-unpivot_clause">UNPIVOT &lt;unpivot_clause&gt;</h4>
+<p>Specifies that the input table is narrowed from multiple columns in <em>column_list</em> into a single column called <em>pivot_column</em>. For more information about PIVOT and UNPIVOT, see <a href="from-using-pivot-and-unpivot?view=sql-server-ver17" data-linktype="relative-path">Using PIVOT and UNPIVOT</a>.</p>
+<h4 id="as-of-date_time">AS OF &lt;date_time&gt;</h4>
+<p><strong>Applies to</strong>: SQL Server 2016 (13.x) and later versions, and SQL Database.</p>
+<p>Returns a table with single record for each row containing the values that were actual (current) at the specified point in time in the past. Internally, a union is performed between the temporal table and its history table and the results are filtered to return the values in the row that was valid at the point in time specified by the <em>&lt;date_time&gt;</em> parameter. The value for a row is deemed valid if the <em>system_start_time_column_name</em> value is less than or equal to the <em>&lt;date_time&gt;</em> parameter value and the <em>system_end_time_column_name</em> value is greater than the <em>&lt;date_time&gt;</em> parameter value.</p>
+<h4 id="from-start_date_time-to-end_date_time">FROM &lt;start_date_time&gt; TO &lt;end_date_time&gt;</h4>
+<p><strong>Applies to</strong>: SQL Server 2016 (13.x) and later versions, and SQL Database.</p>
+<p>Returns a table with the values for all record versions that were active within the specified time range, regardless of whether they started being active before the <em>&lt;start_date_time&gt;</em> parameter value for the FROM argument or ceased being active after the <em>&lt;end_date_time&gt;</em> parameter value for the TO argument. Internally, a union is performed between the temporal table and its history table and the results are filtered to return the values for all row versions that were active at any time during the time range specified. Rows that became active exactly on the lower boundary defined by the FROM endpoint are included and rows that became active exactly on the upper boundary defined by the TO endpoint aren't included.</p>
+<h4 id="between-start_date_time-and-end_date_time">BETWEEN &lt;start_date_time&gt; AND &lt;end_date_time&gt;</h4>
+<p><strong>Applies to</strong>: SQL Server 2016 (13.x) and later versions, and SQL Database.</p>
+<p>Same as above in the  <strong>FROM &lt;start_date_time&gt; TO &lt;end_date_time&gt;</strong> description, except it includes rows that became active on the upper boundary defined by the &lt;end_date_time&gt; endpoint.</p>
+<h4 id="contained-in-start_date_time--end_date_time">CONTAINED IN (&lt;start_date_time&gt; , &lt;end_date_time&gt;)</h4>
+<p><strong>Applies to</strong>: SQL Server 2016 (13.x) and later versions, and SQL Database.</p>
+<p>Returns a table with the values for all record versions that were opened and closed within the specified time range defined by the two datetime values for the CONTAINED IN argument. Rows that became active exactly on the lower boundary or ceased being active exactly on the upper boundary are included.</p>
+<h4 id="all">ALL</h4>
+<p>Returns a table with the values from all rows from both the current table and the history table.</p>
+<h2 id="remarks">Remarks</h2>
+<p>The FROM clause supports the SQL-92 syntax for joined tables and derived tables. SQL-92 syntax provides the INNER, LEFT OUTER, RIGHT OUTER, FULL OUTER, and CROSS join operators.</p>
+<p>UNION and JOIN within a FROM clause are supported within views and in derived tables and subqueries.</p>
+<p>A self-join is a table that is joined to itself. Insert or update operations that are based on a self-join follow the order in the FROM clause.</p>
+<p>Because SQL Server considers distribution and cardinality statistics from linked servers that provide column distribution statistics, the REMOTE join hint isn't required to force evaluating a join remotely. The SQL Server query processor considers remote statistics and determines whether a remote-join strategy is appropriate. REMOTE join hint is useful for providers that don't provide column distribution statistics.</p>
+<h2 id="using-apply"> Use APPLY</h2>
+<p>Both the left and right operands of the APPLY operator are table expressions. The main difference between these operands is that the <em>right_table_source</em> can use a table-valued function that takes a column from the <em>left_table_source</em> as one of the arguments of the function. The <em>left_table_source</em> can include table-valued functions, but it can't contain arguments that are columns from the <em>right_table_source</em>.</p>
+<p>The APPLY operator works in the following way to produce the table source for the FROM clause:</p>
+<ol>
+<li><p>Evaluates <em>right_table_source</em> against each row of the <em>left_table_source</em> to produce rowsets.</p>
+<p>The values in the <em>right_table_source</em> depend on <em>left_table_source</em>. <em>right_table_source</em> can be represented approximately this way: <code>TVF(left_table_source.row)</code>, where <code>TVF</code> is a table-valued function.</p>
+</li>
+<li><p>Combines the result sets that are produced for each row in the evaluation of <em>right_table_source</em> with the <em>left_table_source</em> by performing a UNION ALL operation.</p>
+<p>The list of columns produced by the result of the APPLY operator is the set of columns from the <em>left_table_source</em> that is combined with the list of columns from the <em>right_table_source</em>.</p>
+</li>
+</ol>
+<h2 id="use-pivot-and-unpivot">Use PIVOT and UNPIVOT</h2>
+<p>The <em>pivot_column</em> and <em>value_column</em> are grouping columns that are used by the PIVOT operator. PIVOT follows the following process to obtain the output result set:</p>
+<ol>
+<li><p>Performs a GROUP BY on its <em>input_table</em> against the grouping columns and produces one output row for each group.</p>
+<p>The grouping columns in the output row obtain the corresponding column values for that group in the <em>input_table</em>.</p>
+</li>
+<li><p>Generates values for the columns in the column list for each output row by performing the following:</p>
+<ol>
+<li><p>Grouping additionally the rows generated in the GROUP BY in the previous step against the <em>pivot_column</em>.</p>
+<p>For each output column in the <em>column_list</em>, selecting a subgroup that satisfies the condition:</p>
+<p><code>pivot_column = CONVERT(&lt;data type of pivot_column&gt;, 'output_column')</code></p>
+</li>
+<li><p><em>aggregate_function</em> is evaluated against the <em>value_column</em> on this subgroup and its result is returned as the value of the corresponding <em>output_column</em>. If the subgroup is empty, SQL Server generates a null value for that <em>output_column</em>. If the aggregate function is COUNT and the subgroup is empty, zero (0) is returned.</p>
+</li>
+</ol>
+</li>
+</ol>
+<div class="NOTE">
+<p>Note</p>
+<p>The column identifiers in the <code>UNPIVOT</code> clause follow the catalog collation. For SQL Database, the collation is always <code>SQL_Latin1_General_CP1_CI_AS</code>. For SQL Server partially contained databases, the collation is always <code>Latin1_General_100_CI_AS_KS_WS_SC</code>. If the column is combined with other columns, then a collate clause (<code>COLLATE DATABASE_DEFAULT</code>) is required to avoid conflicts.</p>
+</div>
+<p>For more information about PIVOT and UNPIVOT including examples, see <a href="from-using-pivot-and-unpivot?view=sql-server-ver17" data-linktype="relative-path">Using PIVOT and UNPIVOT</a>.</p>
+<h2 id="permissions">Permissions</h2>
+<p>Requires the permissions for the DELETE, SELECT, or UPDATE statement.</p>
+<h2 id="examples">Examples</h2>
+<h3 id="a-use-a-from-clause">A. Use a FROM clause</h3>
+<p>The following example retrieves the <code>TerritoryID</code> and <code>Name</code> columns from the <code>SalesTerritory</code> table in the AdventureWorks2025 sample database.</p>
+<pre><code class="lang-sql">SELECT TerritoryID,
+    Name
+FROM Sales.SalesTerritory
+ORDER BY TerritoryID;
+</code></pre>
+<p>Here's the result set.</p>
+<pre><code class="lang-output">TerritoryID Name
+----------- ------------------------------
+1           Northwest
+2           Northeast
+3           Central
+4           Southwest
+5           Southeast
+6           Canada
+7           France
+8           Germany
+9           Australia
+10          United Kingdom
+(10 row(s) affected)
+</code></pre>
+<h3 id="b-use-the-tablock-and-holdlock-optimizer-hints">B. Use the TABLOCK and HOLDLOCK optimizer hints</h3>
+<p>The following partial transaction shows how to place an explicit shared table lock on <code>Employee</code> and how to read the index. The lock is held throughout the whole transaction.</p>
+<pre><code class="lang-sql">BEGIN TRANSACTION
+
+SELECT COUNT(*)
+FROM HumanResources.Employee WITH (TABLOCK, HOLDLOCK);
+</code></pre>
+<h3 id="c-use-the-sql-92-cross-join-syntax">C. Use the SQL-92 CROSS JOIN syntax</h3>
+<p>The following example returns the cross product of the two tables <code>Employee</code> and <code>Department</code> in the AdventureWorks2025 database. A list of all possible combinations of <code>BusinessEntityID</code> rows and all <code>Department</code> name rows are returned.</p>
+<pre><code class="lang-sql">SELECT e.BusinessEntityID,
+    d.Name AS Department
+FROM HumanResources.Employee AS e
+CROSS JOIN HumanResources.Department AS d
+ORDER BY e.BusinessEntityID,
+    d.Name;
+</code></pre>
+<h3 id="d-use-the-sql-92-full-outer-join-syntax">D. Use the SQL-92 FULL OUTER JOIN syntax</h3>
+<p>The following example returns the product name and any corresponding sales orders in the <code>SalesOrderDetail</code> table in the AdventureWorks2025 database. It also returns any sales orders that have no product listed in the <code>Product</code> table, and any products with a sales order other than the one listed in the <code>Product</code> table.</p>
+<pre><code class="lang-sql">-- The OUTER keyword following the FULL keyword is optional.
+SELECT p.Name,
+    sod.SalesOrderID
+FROM Production.Product AS p
+FULL JOIN Sales.SalesOrderDetail AS sod
+    ON p.ProductID = sod.ProductID
+ORDER BY p.Name;
+</code></pre>
+<h3 id="e-use-the-sql-92-left-outer-join-syntax">E. Use the SQL-92 LEFT OUTER JOIN syntax</h3>
+<p>The following example joins two tables on <code>ProductID</code> and preserves the unmatched rows from the left table. The <code>Product</code> table is matched with the <code>SalesOrderDetail</code> table on the <code>ProductID</code> columns in each table. All products, ordered and not ordered, appear in the result set.</p>
+<pre><code class="lang-sql">SELECT p.Name,
+    sod.SalesOrderID
+FROM Production.Product AS p
+LEFT OUTER JOIN Sales.SalesOrderDetail AS sod
+    ON p.ProductID = sod.ProductID
+ORDER BY p.Name;
+</code></pre>
+<h3 id="f-use-the-sql-92-inner-join-syntax">F. Use the SQL-92 INNER JOIN syntax</h3>
+<p>The following example returns all product names and sales order IDs.</p>
+<pre><code class="lang-sql">-- By default, SQL Server performs an INNER JOIN if only the JOIN
+-- keyword is specified.
+SELECT p.Name,
+    sod.SalesOrderID
+FROM Production.Product AS p
+INNER JOIN Sales.SalesOrderDetail AS sod
+    ON p.ProductID = sod.ProductID
+ORDER BY p.Name;
+</code></pre>
+<h3 id="g-use-the-sql-92-right-outer-join-syntax">G. Use the SQL-92 RIGHT OUTER JOIN syntax</h3>
+<p>The following example joins two tables on <code>TerritoryID</code> and preserves the unmatched rows from the right table. The <code>SalesTerritory</code> table is matched with the <code>SalesPerson</code> table on the <code>TerritoryID</code> column in each table. All salespersons appear in the result set, whether or not they are assigned a territory.</p>
+<pre><code class="lang-sql">SELECT st.Name AS Territory,
+    sp.BusinessEntityID
+FROM Sales.SalesTerritory AS st
+RIGHT OUTER JOIN Sales.SalesPerson AS sp
+    ON st.TerritoryID = sp.TerritoryID;
+</code></pre>
+<h3 id="h-use-hash-and-merge-join-hints">H. Use HASH and MERGE join hints</h3>
+<p>The following example performs a three-table join among the <code>Product</code>, <code>ProductVendor</code>, and <code>Vendor</code> tables to produce a list of products and their vendors. The query optimizer joins <code>Product</code> and <code>ProductVendor</code> (<code>p</code> and <code>pv</code>) by using a MERGE join. Next, the results of the <code>Product</code> and <code>ProductVendor</code> MERGE join (<code>p</code> and <code>pv</code>) are HASH joined to the <code>Vendor</code> table to produce (<code>p</code> and <code>pv</code>) and <code>v</code>.</p>
+<div class="IMPORTANT">
+<p>Important</p>
+<p>After a join hint is specified, the INNER keyword is no longer optional and must be explicitly stated for an INNER JOIN to be performed.</p>
+</div>
+<pre><code class="lang-sql">SELECT p.Name AS ProductName,
+    v.Name AS VendorName
+FROM Production.Product AS p
+INNER MERGE JOIN Purchasing.ProductVendor AS pv
+    ON p.ProductID = pv.ProductID
+INNER HASH JOIN Purchasing.Vendor AS v
+    ON pv.BusinessEntityID = v.BusinessEntityID
+ORDER BY p.Name,
+    v.Name;
+</code></pre>
+<h3 id="i-use-a-derived-table">I. Use a derived table</h3>
+<p>The following example uses a derived table, a <code>SELECT</code> statement after the <code>FROM</code> clause, to return the first and last names of all employees and the cities in which they live.</p>
+<pre><code class="lang-sql">SELECT RTRIM(p.FirstName) + ' ' + LTRIM(p.LastName) AS Name,
+    d.City
+FROM Person.Person AS p
+INNER JOIN HumanResources.Employee e
+    ON p.BusinessEntityID = e.BusinessEntityID
+INNER JOIN (
+    SELECT bea.BusinessEntityID,
+        a.City
+    FROM Person.Address AS a
+    INNER JOIN Person.BusinessEntityAddress AS bea
+        ON a.AddressID = bea.AddressID
+    ) AS d
+    ON p.BusinessEntityID = d.BusinessEntityID
+ORDER BY p.LastName,
+    p.FirstName;
+</code></pre>
+<h3 id="j-use-tablesample-to-read-data-from-a-sample-of-rows-in-a-table">J. Use TABLESAMPLE to read data from a sample of rows in a table</h3>
+<p>The following example uses <code>TABLESAMPLE</code> in the <code>FROM</code> clause to return approximately <code>10</code> percent of all the rows in the <code>Customer</code> table.</p>
+<pre><code class="lang-sql">SELECT *
+FROM Sales.Customer TABLESAMPLE SYSTEM(10 PERCENT);
+</code></pre>
+<h3 id="k-use-apply">K. Use APPLY</h3>
+<p>The following example assumes that the following tables and table-valued function exist in the database:</p>
+<table>
+<thead>
+<tr>
+<th>Object Name</th>
+<th>Column Names</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Departments</td>
+<td>DeptID, DivisionID, DeptName, DeptMgrID</td>
+</tr>
+<tr>
+<td>EmpMgr</td>
+<td>MgrID, EmpID</td>
+</tr>
+<tr>
+<td>Employees</td>
+<td>EmpID, EmpLastName, EmpFirstName, EmpSalary</td>
+</tr>
+<tr>
+<td>GetReports(MgrID)</td>
+<td>EmpID, EmpLastName, EmpSalary</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>GetReports</code> table-valued function returns the list of all employees that report directly or indirectly to the specified <code>MgrID</code>.</p>
+<p>The example uses <code>APPLY</code> to return all departments and all employees in that department. If a particular department doesn't have any employees, there won't be any rows returned for that department.</p>
+<pre><code class="lang-sql">SELECT DeptID,
+    DeptName,
+    DeptMgrID,
+    EmpID,
+    EmpLastName,
+    EmpSalary
+FROM Departments d
+CROSS APPLY dbo.GetReports(d.DeptMgrID);
+</code></pre>
+<p>If you want the query to produce rows for those departments without employees, which will produce null values for the <code>EmpID</code>, <code>EmpLastName</code> and <code>EmpSalary</code> columns, use <code>OUTER APPLY</code> instead.</p>
+<pre><code class="lang-sql">SELECT DeptID,
+    DeptName,
+    DeptMgrID,
+    EmpID,
+    EmpLastName,
+    EmpSalary
+FROM Departments d
+OUTER APPLY dbo.GetReports(d.DeptMgrID);
+</code></pre>
+<h3 id="l-use-cross-apply">L. Use CROSS APPLY</h3>
+<p>The following example retrieves a snapshot of all query plans residing in the plan cache, by querying the <code>sys.dm_exec_cached_plans</code> dynamic management view to retrieve the plan handles of all query plans in the cache. Then the <code>CROSS APPLY</code> operator is specified to pass the plan handles to <code>sys.dm_exec_query_plan</code>. The XML Showplan output for each plan currently in the plan cache is in the <code>query_plan</code> column of the table that is returned.</p>
+<p>Connect to a database, and then run the code sample.</p>
+<pre><code class="lang-sql">SELECT dbid,
+    object_id,
+    query_plan
+FROM sys.dm_exec_cached_plans AS cp
+CROSS APPLY sys.dm_exec_query_plan(cp.plan_handle);
+GO
+</code></pre>
+<h3 id="m-use-for-system_time">M. Use FOR SYSTEM_TIME</h3>
+<p><strong>Applies to</strong>: SQL Server 2016 (13.x) and later versions, and SQL Database.</p>
+<p>The following example uses the <code>FOR SYSTEM_TIME AS OF *date_time_literal_or_variable*</code> argument to return table rows that were actual (current) as of January 1, 2014.</p>
+<pre><code class="lang-sql">SELECT DepartmentNumber,
+    DepartmentName,
+    ManagerID,
+    ParentDepartmentNumber
+FROM DEPARTMENT
+FOR SYSTEM_TIME AS OF '2014-01-01'
+WHERE ManagerID = 5;
+</code></pre>
+<p>The following example uses the <code>FOR SYSTEM_TIME FROM *date_time_literal_or_variable* TO *date_time_literal_or_variable*</code> argument to return all rows that were active during the period defined as starting with January 1, 2013 and ending with January 1, 2014, exclusive of the upper boundary.</p>
+<pre><code class="lang-sql">SELECT DepartmentNumber,
+    DepartmentName,
+    ManagerID,
+    ParentDepartmentNumber
+FROM DEPARTMENT
+FOR SYSTEM_TIME FROM '2013-01-01' TO '2014-01-01'
+WHERE ManagerID = 5;
+</code></pre>
+<p>The following example uses the <code>FOR SYSTEM_TIME BETWEEN *date_time_literal_or_variable* AND *date_time_literal_or_variable*</code> argument to return all rows that were active during the period defined as starting with January 1, 2013 and ending with January 1, 2014, inclusive of the upper boundary.</p>
+<pre><code class="lang-sql">SELECT DepartmentNumber,
+    DepartmentName,
+    ManagerID,
+    ParentDepartmentNumber
+FROM DEPARTMENT
+FOR SYSTEM_TIME BETWEEN '2013-01-01' AND '2014-01-01'
+WHERE ManagerID = 5;
+</code></pre>
+<p>The following example uses the <code>FOR SYSTEM_TIME CONTAINED IN (*date_time_literal_or_variable*, *date_time_literal_or_variable*)</code> argument to return all rows that were opened and closed during the period defined as starting with January 1, 2013 and ending with January 1, 2014.</p>
+<pre><code class="lang-sql">SELECT DepartmentNumber,
+    DepartmentName,
+    ManagerID,
+    ParentDepartmentNumber
+FROM DEPARTMENT
+FOR SYSTEM_TIME CONTAINED IN ('2013-01-01', '2014-01-01')
+WHERE ManagerID = 5;
+</code></pre>
+<p>The following example uses a variable rather than a literal to provide the date boundary values for the query.</p>
+<pre><code class="lang-sql">DECLARE @AsOfFrom DATETIME2 = DATEADD(month, -12, SYSUTCDATETIME());
+DECLARE @AsOfTo DATETIME2 = DATEADD(month, -6, SYSUTCDATETIME());
+
+SELECT DepartmentNumber,
+    DepartmentName,
+    ManagerID,
+    ParentDepartmentNumber
+FROM DEPARTMENT
+FOR SYSTEM_TIME
+FROM @AsOfFrom TO @AsOfTo
+WHERE ManagerID = 5;
+</code></pre>
+<h2 id="examples-">Examples: Azure Synapse Analytics</h2>
+<h3 id="n-use-the-inner-join-syntax">N. Use the INNER JOIN syntax</h3>
+<p>The following example returns the <code>SalesOrderNumber</code>, <code>ProductKey</code>, and <code>EnglishProductName</code> columns from the <code>FactInternetSales</code> and <code>DimProduct</code> tables where the join key, <code>ProductKey</code>, matches in both tables. The <code>SalesOrderNumber</code> and <code>EnglishProductName</code> columns each exist in one of the tables only, so it isn't necessary to specify the table alias with these columns, as is shown; these aliases are included for readability. The keyword <code>AS</code> before an alias name isn't required but is recommended for readability and to conform to the ANSI standard.</p>
+<pre><code class="lang-sql">-- Uses AdventureWorks
+  
+SELECT fis.SalesOrderNumber,
+    dp.ProductKey,
+    dp.EnglishProductName
+FROM FactInternetSales AS fis
+INNER JOIN DimProduct AS dp
+    ON dp.ProductKey = fis.ProductKey;
+</code></pre>
+<p>Since the <code>INNER</code> keyword isn't required for inner joins, this same query could be written as:</p>
+<pre><code class="lang-sql">-- Uses AdventureWorks
+  
+SELECT fis.SalesOrderNumber,
+    dp.ProductKey,
+    dp.EnglishProductName
+FROM FactInternetSales AS fis
+INNER JOIN DimProduct AS dp
+    ON dp.ProductKey = fis.ProductKey;
+</code></pre>
+<p>A <code>WHERE</code> clause could also be used with this query to limit results. This example limits results to <code>SalesOrderNumber</code> values higher than 'SO5000':</p>
+<pre><code class="lang-sql">-- Uses AdventureWorks
+  
+SELECT fis.SalesOrderNumber,
+    dp.ProductKey,
+    dp.EnglishProductName
+FROM FactInternetSales AS fis
+INNER JOIN DimProduct AS dp
+    ON dp.ProductKey = fis.ProductKey
+WHERE fis.SalesOrderNumber &gt; 'SO50000'
+ORDER BY fis.SalesOrderNumber;
+</code></pre>
+<h3 id="o-use-the-left-outer-join-and-right-outer-join-syntax">O. Use the LEFT OUTER JOIN and RIGHT OUTER JOIN syntax</h3>
+<p>The following example joins the <code>FactInternetSales</code> and <code>DimProduct</code> tables on the <code>ProductKey</code> columns. The left outer join syntax preserves the unmatched rows from the left (<code>FactInternetSales</code>) table. Since the <code>FactInternetSales</code> table doesn't contain any <code>ProductKey</code> values that don't match the <code>DimProduct</code> table, this query returns the same rows as the first inner join example earlier in this article.</p>
+<pre><code class="lang-sql">-- Uses AdventureWorks
+  
+SELECT fis.SalesOrderNumber,
+    dp.ProductKey,
+    dp.EnglishProductName
+FROM FactInternetSales AS fis
+LEFT OUTER JOIN DimProduct AS dp
+    ON dp.ProductKey = fis.ProductKey;
+</code></pre>
+<p>This query could also be written without the <code>OUTER</code> keyword.</p>
+<p>In right outer joins, the unmatched rows from the right table are preserved. The following example returns the same rows as the left outer join example above.</p>
+<pre><code class="lang-sql">-- Uses AdventureWorks
+  
+SELECT fis.SalesOrderNumber,
+    dp.ProductKey,
+    dp.EnglishProductName
+FROM DimProduct AS dp
+RIGHT OUTER JOIN FactInternetSales AS fis
+    ON dp.ProductKey = fis.ProductKey;
+</code></pre>
+<p>The following query uses the <code>DimSalesTerritory</code> table as the left table in a left outer join. It retrieves the <code>SalesOrderNumber</code> values from the <code>FactInternetSales</code> table. If there are no orders for a particular <code>SalesTerritoryKey</code>, the query returns a <code>NULL</code> for the <code>SalesOrderNumber</code> for that row. This query is ordered by the <code>SalesOrderNumber</code> column, so that any NULLs in this column appear at the top of the results.</p>
+<pre><code class="lang-sql">-- Uses AdventureWorks
+  
+SELECT dst.SalesTerritoryKey,
+    dst.SalesTerritoryRegion,
+    fis.SalesOrderNumber
+FROM DimSalesTerritory AS dst
+LEFT OUTER JOIN FactInternetSales AS fis
+    ON dst.SalesTerritoryKey = fis.SalesTerritoryKey
+ORDER BY fis.SalesOrderNumber;
+</code></pre>
+<p>This query could be rewritten with a right outer join to retrieve the same results:</p>
+<pre><code class="lang-sql">-- Uses AdventureWorks
+  
+SELECT dst.SalesTerritoryKey,
+    dst.SalesTerritoryRegion,
+    fis.SalesOrderNumber
+FROM FactInternetSales AS fis
+RIGHT OUTER JOIN DimSalesTerritory AS dst
+    ON fis.SalesTerritoryKey = dst.SalesTerritoryKey
+ORDER BY fis.SalesOrderNumber;
+</code></pre>
+<h3 id="p-use-the-full-outer-join-syntax">P. Use the FULL OUTER JOIN syntax</h3>
+<p>The following example demonstrates a full outer join, which returns all rows from both joined tables but returns <code>NULL</code> for values that don't match from the other table.</p>
+<pre><code class="lang-sql">-- Uses AdventureWorks
+  
+SELECT dst.SalesTerritoryKey,
+    dst.SalesTerritoryRegion,
+    fis.SalesOrderNumber
+FROM DimSalesTerritory AS dst
+FULL OUTER JOIN FactInternetSales AS fis
+    ON dst.SalesTerritoryKey = fis.SalesTerritoryKey
+ORDER BY fis.SalesOrderNumber;
+</code></pre>
+<p>This query could also be written without the <code>OUTER</code> keyword.</p>
+<pre><code class="lang-sql">-- Uses AdventureWorks
+  
+SELECT dst.SalesTerritoryKey,
+    dst.SalesTerritoryRegion,
+    fis.SalesOrderNumber
+FROM DimSalesTerritory AS dst
+FULL JOIN FactInternetSales AS fis
+    ON dst.SalesTerritoryKey = fis.SalesTerritoryKey
+ORDER BY fis.SalesOrderNumber;
+</code></pre>
+<h3 id="q-use-the-cross-join-syntax">Q. Use the CROSS JOIN syntax</h3>
+<p>The following example returns the cross-product of the <code>FactInternetSales</code> and <code>DimSalesTerritory</code> tables. A list of all possible combinations of <code>SalesOrderNumber</code> and  <code>SalesTerritoryKey</code> are returned. Notice the absence of the <code>ON</code> clause in the cross join query.</p>
+<pre><code class="lang-sql">-- Uses AdventureWorks
+  
+SELECT dst.SalesTerritoryKey,
+    fis.SalesOrderNumber
+FROM DimSalesTerritory AS dst
+CROSS JOIN FactInternetSales AS fis
+ORDER BY fis.SalesOrderNumber;
+</code></pre>
+<h3 id="r-use-a-derived-table">R. Use a derived table</h3>
+<p>The following example uses a derived table (a <code>SELECT</code> statement after the <code>FROM</code> clause) to return the <code>CustomerKey</code> and <code>LastName</code> columns of all customers in the <code>DimCustomer</code> table with <code>BirthDate</code> values later than January 1, 1970 and the last name 'Smith'.</p>
+<pre><code class="lang-sql">-- Uses AdventureWorks
+  
+SELECT CustomerKey,
+    LastName
+FROM (
+    SELECT *
+    FROM DimCustomer
+    WHERE BirthDate &gt; '01/01/1970'
+    ) AS DimCustomerDerivedTable
+WHERE LastName = 'Smith'
+ORDER BY LastName;
+</code></pre>
+<h3 id="s-reduce-join-hint-example">S. REDUCE join hint example</h3>
+<p>The following example uses the <code>REDUCE</code> join hint to alter the processing of the derived table within the query. When using the <code>REDUCE</code> join hint in this query, the <code>fis.ProductKey</code> is projected, replicated and made distinct, and then joined to <code>DimProduct</code> during the shuffle of <code>DimProduct</code> on <code>ProductKey</code>. The resulting derived table is distributed on <code>fis.ProductKey</code>.</p>
+<pre><code class="lang-sql">-- Uses AdventureWorks
+  
+SELECT SalesOrderNumber
+FROM (
+    SELECT fis.SalesOrderNumber,
+        dp.ProductKey,
+        dp.EnglishProductName
+    FROM DimProduct AS dp
+    INNER REDUCE JOIN FactInternetSales AS fis
+        ON dp.ProductKey = fis.ProductKey
+    ) AS dTable
+ORDER BY SalesOrderNumber;
+</code></pre>
+<h3 id="t-replicate-join-hint-example">T. REPLICATE join hint example</h3>
+<p>This next example shows the same query as the previous example, except that a <code>REPLICATE</code> join hint is used instead of the <code>REDUCE</code> join hint. Use of the <code>REPLICATE</code> hint causes the values in the <code>ProductKey</code> (joining) column from the <code>FactInternetSales</code> table to be replicated to all nodes. The <code>DimProduct</code> table is joined to the replicated version of those values.</p>
+<pre><code class="lang-sql">-- Uses AdventureWorks
+
+SELECT SalesOrderNumber
+FROM (
+    SELECT fis.SalesOrderNumber,
+        dp.ProductKey,
+        dp.EnglishProductName
+    FROM DimProduct AS dp
+    INNER REPLICATE JOIN FactInternetSales AS fis
+        ON dp.ProductKey = fis.ProductKey
+    ) AS dTable
+ORDER BY SalesOrderNumber;
+</code></pre>
+<h3 id="u-use-the-redistribute-hint-to-guarantee-a-shuffle-move-for-a-distribution-incompatible-join">U. Use the REDISTRIBUTE hint to guarantee a Shuffle move for a distribution incompatible join</h3>
+<p>The following query uses the <code>REDISTRIBUTE</code> query hint on a distribution incompatible join. This guarantees the query optimizer uses a Shuffle move in the query plan. This also guarantees the query plan won't use a Broadcast move, which moves a distributed table to a replicated table.</p>
+<p>In the following example, the <code>REDISTRIBUTE</code> hint forces a Shuffle move on the <code>FactInternetSales</code> table because <code>ProductKey</code> is the distribution column for <code>DimProduct</code>, and isn't the distribution column for <code>FactInternetSales</code>.</p>
+<pre><code class="lang-sql">-- Uses AdventureWorks
+  
+SELECT dp.ProductKey,
+    fis.SalesOrderNumber,
+    fis.TotalProductCost
+FROM DimProduct AS dp
+INNER REDISTRIBUTE JOIN FactInternetSales AS fis
+    ON dp.ProductKey = fis.ProductKey;
+</code></pre>
+<h3 id="v-use-tablesample-to-read-data-from-a-sample-of-rows-in-a-table">V. Use TABLESAMPLE to read data from a sample of rows in a table</h3>
+<p>The following example uses <code>TABLESAMPLE</code> in the <code>FROM</code> clause to return approximately <code>10</code> percent of all the rows in the <code>Customer</code> table.</p>
+<pre><code class="lang-sql">SELECT *
+FROM Sales.Customer TABLESAMPLE SYSTEM(10 PERCENT);
+</code></pre>
+<h2 id="related-content">Related content</h2>
+<ul>
+<li><a href="../../relational-databases/system-functions/containstable-transact-sql?view=sql-server-ver17" data-linktype="relative-path">CONTAINSTABLE (Transact-SQL)</a></li>
+<li><a href="../../relational-databases/system-functions/freetexttable-transact-sql?view=sql-server-ver17" data-linktype="relative-path">FREETEXTTABLE (Transact-SQL)</a></li>
+<li><a href="../statements/insert-transact-sql?view=sql-server-ver17" data-linktype="relative-path">INSERT (Transact-SQL)</a></li>
+<li><a href="../functions/openquery-transact-sql?view=sql-server-ver17" data-linktype="relative-path">OPENQUERY (Transact-SQL)</a></li>
+<li><a href="../functions/openrowset-transact-sql?view=sql-server-ver17" data-linktype="relative-path">OPENROWSET (Transact-SQL)</a></li>
+<li><a href="../language-elements/operators-transact-sql?view=sql-server-ver17" data-linktype="relative-path">Operators (Transact-SQL)</a></li>
+<li><a href="where-transact-sql?view=sql-server-ver17" data-linktype="relative-path">WHERE (Transact-SQL)</a></li>
+</ul>
+</div>
+					
+		<div
+			id="ms--inline-notifications"
+			class="margin-block-xs"
+			data-bi-name="inline-notification"
+		></div>
+	 
+		<div
+			id="assertive-live-region"
+			role="alert"
+			aria-live="assertive"
+			class="visually-hidden"
+			aria-relevant="additions"
+			aria-atomic="true"
+		></div>
+		<div
+			id="polite-live-region"
+			role="status"
+			aria-live="polite"
+			class="visually-hidden"
+			aria-relevant="additions"
+			aria-atomic="true"
+		></div>
+	
+					
+		<!-- feedback section -->
+		<section
+			id="site-user-feedback-footer"
+			class="font-size-sm margin-top-md display-none-print display-none-desktop"
+			data-test-id="site-user-feedback-footer"
+			data-bi-name="site-feedback-section"
+		>
+			<hr class="hr" />
+			<h2 id="ms--feedback" class="title is-3">Feedback</h2>
+			<div class="display-flex flex-wrap-wrap align-items-center">
+				<p class="font-weight-semibold margin-xxs margin-left-none">
+					Was this page helpful?
+				</p>
+				<div class="buttons">
+					<button
+						class="thumb-rating-button like button button-primary button-sm"
+						data-test-id="footer-rating-yes"
+						data-binary-rating-response="rating-yes"
+						type="button"
+						title="This article is helpful"
+						data-bi-name="button-rating-yes"
+						aria-pressed="false"
+					>
+						<span class="icon" aria-hidden="true">
+							<span class="docon docon-like"></span>
+						</span>
+						<span>Yes</span>
+					</button>
+					<button
+						class="thumb-rating-button dislike button button-primary button-sm"
+						id="standard-rating-no-button"
+						hidden
+						data-test-id="footer-rating-no"
+						data-binary-rating-response="rating-no"
+						type="button"
+						title="This article is not helpful"
+						data-bi-name="button-rating-no"
+						aria-pressed="false"
+					>
+						<span class="icon" aria-hidden="true">
+							<span class="docon docon-dislike"></span>
+						</span>
+						<span>No</span>
+					</button>
+					<details
+						class="popover popover-top"
+						id="mobile-help-popover"
+						data-test-id="footer-feedback-popover"
+					>
+						<summary
+							class="thumb-rating-button dislike button button-primary button-sm"
+							data-test-id="details-footer-rating-no"
+							data-binary-rating-response="rating-no"
+							title="This article is not helpful"
+							data-bi-name="button-rating-no"
+							aria-pressed="false"
+							data-bi-an="feedback-unhelpful-popover"
+						>
+							<span class="icon" aria-hidden="true">
+								<span class="docon docon-dislike"></span>
+							</span>
+							<span>No</span>
+						</summary>
+						<div
+							class="popover-content width-200 width-300-tablet"
+							role="dialog"
+							aria-labelledby="popover-heading"
+							aria-describedby="popover-description"
+						>
+							<p id="popover-heading" class="font-size-lg margin-bottom-xxs font-weight-semibold">
+								Need help with this topic?
+							</p>
+							<p id="popover-description" class="font-size-sm margin-bottom-xs">
+								Want to try using Ask Learn to clarify or guide you through this topic?
+							</p>
+							
+		<div class="buttons flex-direction-row flex-wrap justify-content-center gap-xxs">
+			<div>
+		<button
+			class="button button-sm border inner-focus display-none margin-right-xxs"
+			data-bi-name="ask-learn-assistant-entry-troubleshoot"
+			data-test-id="ask-learn-assistant-modal-entry-mobile-feedback"
+			data-ask-learn-modal-entry-feedback
+			data-bi-an=feedback-unhelpful-popover
+			type="button"
+			style="min-width: max-content;"
+			aria-expanded="false"
+			aria-label="Ask Learn"
+			hidden
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-chat-sparkle-fill gradient-ask-learn-logo"></span>
+			</span>
+		</button>
+		<button
+			class="button button-sm display-inline-flex display-none-desktop flex-shrink-0 margin-right-xxs border-color-ask-learn margin-right-xxs"
+			data-bi-name="ask-learn-assistant-entry-troubleshoot"
+			data-bi-an=feedback-unhelpful-popover
+			data-test-id="ask-learn-assistant-modal-entry-tablet-feedback"
+			data-ask-learn-modal-entry-feedback
+			type="button"
+			style="min-width: max-content;"
+			aria-expanded="false"
+			hidden
+		>
+			<span class="icon font-size-lg" aria-hidden="true">
+				<span class="docon docon-chat-sparkle-fill gradient-ask-learn-logo"></span>
+			</span>
+			<span>Ask Learn</span>
+		</button>
+		<button
+			class="button button-sm display-none flex-shrink-0 display-inline-flex-desktop margin-right-xxs border-color-ask-learn margin-right-xxs"
+			data-bi-name="ask-learn-assistant-entry-troubleshoot"
+			data-bi-an=feedback-unhelpful-popover
+			data-test-id="ask-learn-assistant-flyout-entry-feedback"
+			data-ask-learn-flyout-entry-show-only
+			data-flyout-button="toggle"
+			type="button"
+			style="min-width: max-content;"
+			aria-expanded="false"
+			aria-controls="ask-learn-flyout"
+			hidden
+		>
+			<span class="icon font-size-lg" aria-hidden="true">
+				<span class="docon docon-chat-sparkle-fill gradient-ask-learn-logo"></span>
+			</span>
+			<span>Ask Learn</span>
+		</button>
+	</div>
+			<button
+				type="button"
+				class="button button-sm margin-right-xxs"
+				data-help-option="suggest-fix"
+				data-bi-name="feedback-suggest"
+				data-bi-an="feedback-unhelpful-popover"
+				data-test-id="suggest-fix"
+			>
+				<span class="icon" aria-hidden="true">
+					<span class="docon docon-feedback"></span>
+				</span>
+				<span> Suggest a fix? </span>
+			</button>
+		</div>
+	
+						</div>
+					</details>
+				</div>
+			</div>
+		</section>
+		<!-- end feedback section -->
+	
+				</div>
+				
+		<div id="ms--additional-resources-mobile" class="display-none-print">
+			<hr class="hr" hidden />
+			<h2 id="ms--additional-resources-mobile-heading" class="title is-3" hidden>
+				Additional resources
+			</h2>
+			 
+		<section
+			id="right-rail-training-mobile"
+			class=""
+			data-bi-name="learning-resource-card"
+			hidden
+		></section>
+	 
+		<section
+			id="right-rail-events-mobile"
+			class=""
+			data-bi-name="events-card"
+			hidden
+		></section>
+	
+		</div>
+	 
+		<div
+			id="article-metadata-footer"
+			data-bi-name="article-metadata-footer"
+			data-test-id="article-metadata-footer"
+			class="page-metadata-container"
+		>
+			<hr class="hr" />
+			<ul class="metadata page-metadata" data-bi-name="page info" lang="en-us" dir="ltr">
+				<li class="visibility-hidden-visual-diff">
+			<span class="badge badge-sm text-wrap-pretty">
+				<span>Last updated on <local-time format="twoDigitNumeric"
+		datetime="2026-09-21T17:43:00.000Z"
+		data-article-date-source="calculated"
+		class="is-invisible"
+	>
+		2026-09-21
+	</local-time></span>
+			</span>
+		</li>
+			</ul>
+		</div>
+	
+			</div>
+		
+				</main>
+				<aside
+					id="layout-body-aside"
+					class="layout-body-aside  "
+					data-bi-name="aside"
+					aria-label="Additional resources"
+			  >
+					
+		<div
+			id="ms--additional-resources"
+			class="right-container padding-sm display-none display-block-desktop height-full"
+			data-bi-name="pageactions"
+		>
+			<div id="affixed-right-container" data-bi-name="right-column">
+				
+		<nav
+			id="side-doc-outline"
+			class="doc-outline border-bottom padding-bottom-xs margin-bottom-xs scrollbar-width-thin"
+			data-bi-name="intopic toc"
+			aria-label="In this article"
+		>
+			<h3>In this article</h3>
+		</nav>
+	
+				<!-- Feedback -->
+				
+		<section
+			id="ms--site-user-feedback-right-rail"
+			class="font-size-sm display-none-print"
+			data-test-id="site-user-feedback-right-rail"
+			data-bi-name="site-feedback-right-rail"
+		>
+			<div class="display-flex flex-wrap-wrap align-items-center">
+				<p class="font-weight-semibold margin-xxs margin-left-none">
+					Was this page helpful?
+				</p>
+				<div class="display-flex flex-wrap-nowrap">
+					<button
+						class="thumb-rating-button like inner-focus"
+						data-test-id="right-rail-rating-yes"
+						data-binary-rating-response="rating-yes"
+						type="button"
+						title="This article is helpful"
+						aria-label="This article is helpful"
+						data-bi-name="button-rating-yes"
+						aria-pressed="false"
+					>
+						<span class="icon" aria-hidden="true">
+							<span class="docon docon-like"></span>
+						</span>
+					</button>
+					<button
+						class="thumb-rating-button dislike inner-focus"
+						id="right-rail-no-button"
+						hidden
+						data-test-id="right-rail-rating-no"
+						data-binary-rating-response="rating-no"
+						type="button"
+						title="This article is not helpful"
+						aria-label="This article is not helpful"
+						data-bi-name="button-rating-no"
+						aria-pressed="false"
+					>
+						<span class="icon" aria-hidden="true">
+							<span class="docon docon-dislike"></span>
+						</span>
+					</button>
+					<details class="popover popover-right" id="help-popover" data-test-id="feedback-popover">
+						<summary
+							tabindex="0"
+							class="thumb-rating-button dislike inner-focus"
+							data-test-id="details-right-rail-rating-no"
+							data-binary-rating-response="rating-no"
+							title="This article is not helpful"
+							aria-label="This article is not helpful"
+							data-bi-name="button-rating-no"
+							aria-pressed="false"
+							data-bi-an="feedback-unhelpful-popover"
+						>
+							<span class="icon" aria-hidden="true">
+								<span class="docon docon-dislike"></span>
+							</span>
+						</summary>
+						<div
+							class="popover-content width-200 width-300-tablet"
+							role="dialog"
+							aria-labelledby="popover-heading-right-rail"
+							aria-describedby="popover-description-right-rail"
+						>
+							<p
+								id="popover-heading-right-rail"
+								class="font-size-lg margin-bottom-xxs font-weight-semibold"
+							>
+								Need help with this topic?
+							</p>
+							<p id="popover-description-right-rail" class="font-size-sm margin-bottom-xs">
+								Want to try using Ask Learn to clarify or guide you through this topic?
+							</p>
+							
+		<div class="buttons flex-direction-row flex-wrap justify-content-center gap-xxs">
+			<div>
+		<button
+			class="button button-sm border inner-focus display-none margin-right-xxs"
+			data-bi-name="ask-learn-assistant-entry-troubleshoot"
+			data-test-id="ask-learn-assistant-modal-entry-mobile-feedback"
+			data-ask-learn-modal-entry-feedback
+			data-bi-an=feedback-unhelpful-popover
+			type="button"
+			style="min-width: max-content;"
+			aria-expanded="false"
+			aria-label="Ask Learn"
+			hidden
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-chat-sparkle-fill gradient-ask-learn-logo"></span>
+			</span>
+		</button>
+		<button
+			class="button button-sm display-inline-flex display-none-desktop flex-shrink-0 margin-right-xxs border-color-ask-learn margin-right-xxs"
+			data-bi-name="ask-learn-assistant-entry-troubleshoot"
+			data-bi-an=feedback-unhelpful-popover
+			data-test-id="ask-learn-assistant-modal-entry-tablet-feedback"
+			data-ask-learn-modal-entry-feedback
+			type="button"
+			style="min-width: max-content;"
+			aria-expanded="false"
+			hidden
+		>
+			<span class="icon font-size-lg" aria-hidden="true">
+				<span class="docon docon-chat-sparkle-fill gradient-ask-learn-logo"></span>
+			</span>
+			<span>Ask Learn</span>
+		</button>
+		<button
+			class="button button-sm display-none flex-shrink-0 display-inline-flex-desktop margin-right-xxs border-color-ask-learn margin-right-xxs"
+			data-bi-name="ask-learn-assistant-entry-troubleshoot"
+			data-bi-an=feedback-unhelpful-popover
+			data-test-id="ask-learn-assistant-flyout-entry-feedback"
+			data-ask-learn-flyout-entry-show-only
+			data-flyout-button="toggle"
+			type="button"
+			style="min-width: max-content;"
+			aria-expanded="false"
+			aria-controls="ask-learn-flyout"
+			hidden
+		>
+			<span class="icon font-size-lg" aria-hidden="true">
+				<span class="docon docon-chat-sparkle-fill gradient-ask-learn-logo"></span>
+			</span>
+			<span>Ask Learn</span>
+		</button>
+	</div>
+			<button
+				type="button"
+				class="button button-sm margin-right-xxs"
+				data-help-option="suggest-fix"
+				data-bi-name="feedback-suggest"
+				data-bi-an="feedback-unhelpful-popover"
+				data-test-id="suggest-fix"
+			>
+				<span class="icon" aria-hidden="true">
+					<span class="docon docon-feedback"></span>
+				</span>
+				<span> Suggest a fix? </span>
+			</button>
+		</div>
+	
+						</div>
+					</details>
+				</div>
+			</div>
+		</section>
+	
+			</div>
+		</div>
+	
+			  </aside> <section
+					id="layout-body-flyout"
+					class="layout-body-flyout "
+					data-bi-name="flyout"
+			  >
+					 <div
+	class="height-full border-left background-color-body-medium"
+	id="ask-learn-flyout"
+></div>
+			  </section> <div class="layout-body-footer " data-bi-name="layout-footer">
+		<footer
+			id="footer"
+			data-test-id="footer"
+			data-bi-name="footer"
+			class="footer-layout padding-xs padding-sm-desktop has-default-focus border-top"
+			role="contentinfo"
+		>
+			<div class="display-flex gap-xs flex-wrap-wrap is-full-height padding-right-lg-desktop">
+				
+		<a
+			data-mscc-ic="false"
+			href="#"
+			data-bi-name="select-locale"
+			class="locale-selector-link flex-shrink-0 button button-sm button-clear external-link-indicator"
+			id=""
+			title=""
+			><span class="icon" aria-hidden="true"
+				><span class="docon docon-world"></span></span
+			><span class="local-selector-link-text">en-us</span></a
+		>
+	 <div class="ccpa-privacy-link" data-ccpa-privacy-link hidden>
+		
+		<a
+			data-mscc-ic="false"
+			href="https://aka.ms/yourcaliforniaprivacychoices"
+			data-bi-name="your-privacy-choices"
+			class="button button-sm button-clear flex-shrink-0 external-link-indicator"
+			id=""
+			title=""
+			>
+		<svg
+			xmlns="http://www.w3.org/2000/svg"
+			viewBox="0 0 30 14"
+			xml:space="preserve"
+			height="16"
+			width="43"
+			aria-hidden="true"
+			focusable="false"
+		>
+			<path
+				d="M7.4 12.8h6.8l3.1-11.6H7.4C4.2 1.2 1.6 3.8 1.6 7s2.6 5.8 5.8 5.8z"
+				style="fill-rule:evenodd;clip-rule:evenodd;fill:#fff"
+			></path>
+			<path
+				d="M22.6 0H7.4c-3.9 0-7 3.1-7 7s3.1 7 7 7h15.2c3.9 0 7-3.1 7-7s-3.2-7-7-7zm-21 7c0-3.2 2.6-5.8 5.8-5.8h9.9l-3.1 11.6H7.4c-3.2 0-5.8-2.6-5.8-5.8z"
+				style="fill-rule:evenodd;clip-rule:evenodd;fill:#06f"
+			></path>
+			<path
+				d="M24.6 4c.2.2.2.6 0 .8L22.5 7l2.2 2.2c.2.2.2.6 0 .8-.2.2-.6.2-.8 0l-2.2-2.2-2.2 2.2c-.2.2-.6.2-.8 0-.2-.2-.2-.6 0-.8L20.8 7l-2.2-2.2c-.2-.2-.2-.6 0-.8.2-.2.6-.2.8 0l2.2 2.2L23.8 4c.2-.2.6-.2.8 0z"
+				style="fill:#fff"
+			></path>
+			<path
+				d="M12.7 4.1c.2.2.3.6.1.8L8.6 9.8c-.1.1-.2.2-.3.2-.2.1-.5.1-.7-.1L5.4 7.7c-.2-.2-.2-.6 0-.8.2-.2.6-.2.8 0L8 8.6l3.8-4.5c.2-.2.6-.2.9 0z"
+				style="fill:#06f"
+			></path>
+		</svg>
+	
+			<span>Your Privacy Choices</span></a
+		>
+	
+	</div>
+				<div class="flex-shrink-0">
+		<div class="dropdown has-caret-up">
+			<button
+				data-test-id="theme-selector-button"
+				class="dropdown-trigger button button-clear button-sm inner-focus theme-dropdown-trigger"
+				aria-controls="{{ themeMenuId }}"
+				aria-haspopup="true"
+				aria-expanded="false"
+				data-bi-name="theme"
+			>
+				<span class="icon" aria-hidden="true"><span class="docon docon-sun"></span></span>
+				<span>Theme</span>
+				<span class="icon expanded-indicator" aria-hidden="true">
+					<span class="docon docon-chevron-down-light"></span>
+				</span>
+			</button>
+			<div class="dropdown-menu" id="{{ themeMenuId }}" role="menu">
+				<ul class="theme-selector padding-xxs" data-test-id="theme-dropdown-menu" role="none">
+					<li class="theme display-block" role="none">
+						<button
+							class="button button-clear button-sm theme-control button-block justify-content-flex-start text-align-left"
+							role="menuitemradio"
+							aria-checked="false"
+							data-theme-to="light"
+							tabindex="-1"
+						>
+							<span class="theme-light margin-right-xxs">
+								<span
+									class="theme-selector-icon border display-inline-block has-body-background"
+									aria-hidden="true"
+								>
+									<svg class="svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 14">
+										<rect width="22" height="14" class="has-fill-body-background" />
+										<rect x="5" y="5" width="12" height="4" class="has-fill-secondary" />
+										<rect x="5" y="2" width="2" height="1" class="has-fill-secondary" />
+										<rect x="8" y="2" width="2" height="1" class="has-fill-secondary" />
+										<rect x="11" y="2" width="3" height="1" class="has-fill-secondary" />
+										<rect x="1" y="1" width="2" height="2" class="has-fill-secondary" />
+										<rect x="5" y="10" width="7" height="2" rx="0.3" class="has-fill-primary" />
+										<rect x="19" y="1" width="2" height="2" rx="1" class="has-fill-secondary" />
+									</svg>
+								</span>
+							</span>
+							<span> Light </span>
+						</button>
+					</li>
+					<li class="theme display-block" role="none">
+						<button
+							class="button button-clear button-sm theme-control button-block justify-content-flex-start text-align-left"
+							role="menuitemradio"
+							aria-checked="false"
+							data-theme-to="dark"
+							tabindex="-1"
+						>
+							<span class="theme-dark margin-right-xxs">
+								<span
+									class="border theme-selector-icon display-inline-block has-body-background"
+									aria-hidden="true"
+								>
+									<svg class="svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 14">
+										<rect width="22" height="14" class="has-fill-body-background" />
+										<rect x="5" y="5" width="12" height="4" class="has-fill-secondary" />
+										<rect x="5" y="2" width="2" height="1" class="has-fill-secondary" />
+										<rect x="8" y="2" width="2" height="1" class="has-fill-secondary" />
+										<rect x="11" y="2" width="3" height="1" class="has-fill-secondary" />
+										<rect x="1" y="1" width="2" height="2" class="has-fill-secondary" />
+										<rect x="5" y="10" width="7" height="2" rx="0.3" class="has-fill-primary" />
+										<rect x="19" y="1" width="2" height="2" rx="1" class="has-fill-secondary" />
+									</svg>
+								</span>
+							</span>
+							<span> Dark </span>
+						</button>
+					</li>
+					<li class="theme display-block" role="none">
+						<button
+							class="button button-clear button-sm theme-control button-block justify-content-flex-start text-align-left"
+							role="menuitemradio"
+							aria-checked="false"
+							data-theme-to="high-contrast"
+							tabindex="-1"
+						>
+							<span class="theme-high-contrast margin-right-xxs">
+								<span
+									class="border theme-selector-icon display-inline-block has-body-background"
+									aria-hidden="true"
+								>
+									<svg class="svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 14">
+										<rect width="22" height="14" class="has-fill-body-background" />
+										<rect x="5" y="5" width="12" height="4" class="has-fill-secondary" />
+										<rect x="5" y="2" width="2" height="1" class="has-fill-secondary" />
+										<rect x="8" y="2" width="2" height="1" class="has-fill-secondary" />
+										<rect x="11" y="2" width="3" height="1" class="has-fill-secondary" />
+										<rect x="1" y="1" width="2" height="2" class="has-fill-secondary" />
+										<rect x="5" y="10" width="7" height="2" rx="0.3" class="has-fill-primary" />
+										<rect x="19" y="1" width="2" height="2" rx="1" class="has-fill-secondary" />
+									</svg>
+								</span>
+							</span>
+							<span> High contrast </span>
+						</button>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</div>
+			</div>
+			<ul class="links" data-bi-name="footerlinks">
+				<li class="manage-cookies-holder" hidden=""></li>
+				<li>
+		
+		<a
+			data-mscc-ic="false"
+			href="https://learn.microsoft.com/en-us/principles-for-ai-generated-content"
+			data-bi-name="aiDisclaimer"
+			class=" external-link-indicator"
+			id=""
+			title=""
+			>AI Disclaimer</a
+		>
+	
+	</li><li>
+		
+		<a
+			data-mscc-ic="false"
+			href="https://learn.microsoft.com/en-us/previous-versions/"
+			data-bi-name="archivelink"
+			class=" external-link-indicator"
+			id=""
+			title=""
+			>Previous Versions</a
+		>
+	
+	</li> <li>
+		
+		<a
+			data-mscc-ic="false"
+			href="https://techcommunity.microsoft.com/t5/microsoft-learn-blog/bg-p/MicrosoftLearnBlog"
+			data-bi-name="bloglink"
+			class=" external-link-indicator"
+			id=""
+			title=""
+			>Blog</a
+		>
+	
+	</li> <li>
+		
+		<a
+			data-mscc-ic="false"
+			href="https://learn.microsoft.com/en-us/contribute"
+			data-bi-name="contributorGuide"
+			class=" external-link-indicator"
+			id=""
+			title=""
+			>Contribute</a
+		>
+	
+	</li><li>
+		
+		<a
+			data-mscc-ic="false"
+			href="https://go.microsoft.com/fwlink/?LinkId=521839"
+			data-bi-name="privacy"
+			class=" external-link-indicator"
+			id=""
+			title=""
+			>Privacy</a
+		>
+	
+	</li><li>
+		
+		<a
+			data-mscc-ic="false"
+			href="https://go.microsoft.com/fwlink/?linkid=2259814"
+			data-bi-name="consumer-health-privacy"
+			class=" external-link-indicator"
+			id=""
+			title=""
+			>Consumer Health Privacy</a
+		>
+	
+	</li><li>
+		
+		<a
+			data-mscc-ic="false"
+			href="https://learn.microsoft.com/en-us/legal/termsofuse"
+			data-bi-name="termsofuse"
+			class=" external-link-indicator"
+			id=""
+			title=""
+			>Terms of Use</a
+		>
+	
+	</li><li>
+		
+		<a
+			data-mscc-ic="false"
+			href="https://www.microsoft.com/legal/intellectualproperty/Trademarks/"
+			data-bi-name="trademarks"
+			class=" external-link-indicator"
+			id=""
+			title=""
+			>Trademarks</a
+		>
+	
+	</li>
+				<li>&copy; Microsoft 2026</li>
+			</ul>
+		</footer>
+	</footer>
+			<noscript><img src="https://learn.microsoft.com/akam/13/pixel_72f0e21?a=dD05OGEyNjg4MjZlODhkZTUxNDdkMjAyZmM3NDQ4MmJkM2Y1ZGRjMWU5JmpzPW9mZg==" style="visibility: hidden; position: absolute; left: -999px; top: -999px;" /></noscript></body>
+		</html>

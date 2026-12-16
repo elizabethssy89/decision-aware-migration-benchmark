@@ -1,0 +1,67 @@
+ 
+ Arithmetic Operators (Transact-SQL) - SQL Server | Microsoft Learn
+ Table of contents 
+ Exit editor mode
+ Ask Learn
+ Ask Learn
+ Reading mode
+ Table of contents
+ Read in English
+ Add
+ Add to Plans
+ Edit
+ Copy Markdown
+ Print
+ Note
+ Access to this page requires authorization. You can try signing in or changing directories.
+ Access to this page requires authorization. You can try changing directories.
+Arithmetic operators (Transact-SQL)
+ Feedback
+ Summarize this article for me
+Applies to: 
+ SQL Server 
+ Azure SQL Database 
+ Azure SQL Managed Instance 
+ Azure Synapse Analytics 
+ SQL analytics endpoint in Microsoft Fabric 
+ Warehouse in Microsoft Fabric 
+ SQL database in Microsoft Fabric
+Arithmetic operators run mathematical operations on two expressions of one or more data types. They're run from the numeric data type category. For more information about data type categories, see Transact-SQL syntax conventions.
+ | Operator
+ | Meaning
+ | + (Add)
+ | Addition
+ | - (Subtract)
+ | Subtraction
+ | * (Multiply)
+ | Multiplication
+ | / (Divide)
+ | Division
+ | % (Modulo)
+ | Returns the integer remainder of a division. For example, 12 % 5 = 2 because the remainder of 12 divided by 5 is 2.
+The plus (+) and minus (-) operators can also be used to run arithmetic operations on datetime and smalldatetime values.
+For more information about the precision and scale of an arithmetic operation result, see Precision, scale, and length.
+Related content
+Mathematical functions (Transact-SQL)
+Data types (Transact-SQL)
+Expressions (Transact-SQL)
+Feedback
+ Was this page helpful?
+ Yes
+ No
+ No
+ Need help with this topic?
+ Want to try using Ask Learn to clarify or guide you through this topic?
+ Ask Learn
+ Ask Learn
+ Suggest a fix? 
+ Additional resources
+ Last updated on 
+ 2026-09-21
+ Was this page helpful?
+ Need help with this topic?
+ Want to try using Ask Learn to clarify or guide you through this topic?
+ Ask Learn
+ Ask Learn
+ Suggest a fix? 
+ 

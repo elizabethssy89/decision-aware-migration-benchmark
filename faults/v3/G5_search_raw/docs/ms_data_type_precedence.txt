@@ -1,0 +1,87 @@
+ 
+ Data Type Precedence (Transact-SQL) - SQL Server | Microsoft Learn
+ Table of contents 
+ Exit editor mode
+ Ask Learn
+ Ask Learn
+ Reading mode
+ Table of contents
+ Read in English
+ Add
+ Add to Plans
+ Edit
+ Copy Markdown
+ Print
+ Note
+ Access to this page requires authorization. You can try signing in or changing directories.
+ Access to this page requires authorization. You can try changing directories.
+Data type precedence (Transact-SQL)
+ Feedback
+ Summarize this article for me
+Applies to: 
+ SQL Server 
+ Azure SQL Database 
+ Azure SQL Managed Instance 
+ Azure Synapse Analytics 
+ SQL analytics endpoint in Microsoft Fabric 
+ Warehouse in Microsoft Fabric 
+ SQL database in Microsoft Fabric
+When an operator combines expressions of different data types, the data type with the lower precedence is first converted to the data type with the higher precedence. If the conversion isn't a supported implicit conversion, an error is returned. For an operator combining operand expressions having the same data type, the result of the operation has that data type.
+SQL Server uses the following precedence order for data types:
+json (highest)
+sql_variant
+xml
+user-defined data types
+datetimeoffset
+datetime2
+datetime
+smalldatetime
+date
+time
+float
+real
+decimal
+money
+smallmoney
+bigint
+int
+smallint
+tinyint
+bit
+ntext
+text
+image
+timestamp
+uniqueidentifier
+nvarchar, including nvarchar(max)
+nchar
+varchar, including varchar(max)
+char
+vector
+varbinary, including varbinary(max)
+binary (lowest)
+The hierarchyid, geometry, and geography data types have higher precedence than the string and binary types.
+Related content
+Data types (Transact-SQL)
+Expressions (Transact-SQL)
+CAST and CONVERT (Transact-SQL)
+Feedback
+ Was this page helpful?
+ Yes
+ No
+ No
+ Need help with this topic?
+ Want to try using Ask Learn to clarify or guide you through this topic?
+ Ask Learn
+ Ask Learn
+ Suggest a fix? 
+ Additional resources
+ Last updated on 
+ 2026-10-14
+ Was this page helpful?
+ Need help with this topic?
+ Want to try using Ask Learn to clarify or guide you through this topic?
+ Ask Learn
+ Ask Learn
+ Suggest a fix? 
+ 

@@ -1,0 +1,227 @@
+# Hand-written migration fault catalog (preregistration.md section 7).
+# Written after the protocol freeze (commit 40035c9). Each fault is a set of exact
+# text edits to the dbt project; every `find` must occur exactly once in its file.
+# Categories: A wrong index join, B as-of date, C null-to-zero, D unit conversion,
+# E join duplication, F rounding / condition, G offsetting.
+
+faults:
+  # --- A. Wrong index / reference join ---------------------------------------
+  - id: A1
+    category: A_wrong_index
+    title: Market mapped to wrong fuel region (M07 -> East Coast)
+    realism: Region crosswalk re-keyed during migration; one market keeps a stale code.
+    edits:
+      - file: models/staging/stg_markets.sql
+        find: "    region,\n    disposal_site_id,"
+        replace: "    case when market_id = 'M07' then 'R1_EAST_COAST' else region end as region,\n    disposal_site_id,"
+  - id: A2
+    category: A_wrong_index
+    title: West Coast market joined to Gulf Coast fuel index (M10)
+    realism: Same crosswalk error with a large index gap; underprices fuel.
+    edits:
+      - file: models/staging/stg_markets.sql
+        find: "    region,\n    disposal_site_id,"
+        replace: "    case when market_id = 'M10' then 'R3_GULF_COAST' else region end as region,\n    disposal_site_id,"
+  - id: A3
+    category: A_wrong_index
+    title: Market joined to another market's disposal site (M04 -> S05)
+    realism: Site master data reloaded with a shifted surrogate key.
+    edits:
+      - file: models/staging/stg_markets.sql
+        find: "    disposal_site_id,\n    cast(labor"
+        replace: "    case when market_id = 'M04' then 'S05' else disposal_site_id end as disposal_site_id,\n    cast(labor"
+
+  # --- B. As-of / effective-date errors ---------------------------------------
+  - id: B1
+    category: B_asof_date
+    title: Historical quotes priced with the current disposal rate
+    realism: SCD2 table filtered to the current row, the common "is_current" shortcut.
+    edits:
+      - file: models/intermediate/int_service_costs.sql
+        find: "        and r.effective_from <= ctx.quote_date\n        and (r.effective_to is null or ctx.quote_date < r.effective_to)"
+        replace: "        and r.effective_to is null"
+  - id: B2
+    category: B_asof_date
+    title: Inclusive end date on rate periods
+    realism: BETWEEN semantics replace half-open intervals; change dates match two rows.
+    edits:
+      - file: models/intermediate/int_service_costs.sql
+        find: "ctx.quote_date < r.effective_to)"
+        replace: "ctx.quote_date <= r.effective_to)"
+  - id: B3
+    category: B_asof_date
+    title: Fuel index lagged one week
+    realism: Index table keyed by publication week instead of effective week.
+    edits:
+      - file: models/intermediate/int_fuel_surcharge.sql
+        find: "    and f.week_start <= x.quote_date\n    and x.quote_date < f.week_start + interval 7 day"
+        replace: "    and f.week_start + interval 7 day <= x.quote_date\n    and x.quote_date < f.week_start + interval 14 day"
+  - id: B4
+    category: B_asof_date
+    title: Quote date shifted by a UTC-to-local conversion
+    realism: Dates landed as midnight UTC timestamps, converted to US time, truncated.
+    edits:
+      - file: models/staging/stg_services.sql
+        find: "    cast(quote_date as date) as quote_date"
+        replace: "    cast(cast(quote_date as timestamp) - interval 5 hour as date) as quote_date"
+
+  # --- C. Null-to-zero ----------------------------------------------------------
+  - id: C1
+    category: C_null_to_zero
+    title: Missing disposal rate coerced to zero
+    realism: Defensive coalesce added to stop null prices; unpriceable quotes go out at zero disposal cost.
+    edits:
+      - file: models/intermediate/int_service_costs.sql
+        find: "        r.rate_per_ton\n    from ctx"
+        replace: "        coalesce(r.rate_per_ton, 0) as rate_per_ton\n    from ctx"
+  - id: C2
+    category: C_null_to_zero
+    title: Labor rate overflows DECIMAL(4,2), becomes null, then zero
+    realism: Target DDL uses too narrow a type; try_cast hides the overflow; rates >= 100 lose haul cost.
+    edits:
+      - file: models/staging/stg_markets.sql
+        find: "    cast(labor_rate_per_hour as double) as labor_rate_per_hour,"
+        replace: "    coalesce(try_cast(labor_rate_per_hour as decimal(4, 2)), 0) as labor_rate_per_hour,"
+  - id: C3
+    category: C_null_to_zero
+    title: Material code mismatch (CND vs C&D) zeroes density
+    realism: Reference table recoded in the new platform; left join plus coalesce drops C&D disposal cost.
+    edits:
+      - file: models/staging/stg_materials.sql
+        find: "select material, cast("
+        replace: "select case when material = 'CND' then 'C&D' else material end as material, cast("
+      - file: models/intermediate/int_service_context.sql
+        find: "join {{ ref('stg_materials') }} mat on mat.material = s.material"
+        replace: "left join {{ ref('stg_materials') }} mat on mat.material = s.material"
+      - file: models/intermediate/int_service_context.sql
+        find: "    mat.density_lb_per_yd3,"
+        replace: "    coalesce(mat.density_lb_per_yd3, 0) as density_lb_per_yd3,"
+
+  # --- D. Unit conversion -------------------------------------------------------
+  - id: D1
+    category: D_unit_conversion
+    title: Gallons-per-cubic-yard hard-coded as 202
+    realism: Constant rounded when the parameter table was not migrated.
+    edits:
+      - file: models/intermediate/int_service_costs.sql
+        find: "x.volume_value / k.gal_per_yd3"
+        replace: "x.volume_value / 202.0"
+  - id: D2
+    category: D_unit_conversion
+    title: Case-sensitive unit check treats carts as cubic yards
+    realism: Source codes upper-cased in the new platform; 'gal' comparison never matches.
+    edits:
+      - file: models/intermediate/int_service_costs.sql
+        find: "x.volume_unit = 'gal'"
+        replace: "x.volume_unit = 'GAL'"
+  - id: D3
+    category: D_unit_conversion
+    title: Disposal priced per metric tonne (2204.62 lb)
+    realism: Metric conversion copied from another business unit's model.
+    edits:
+      - file: models/intermediate/int_service_costs.sql
+        find: "    volume_yd3 * fill_factor * density_lb_per_yd3 * monthly_lifts / 2000.0\n        * rate_per_ton as disposal_cost,"
+        replace: "    volume_yd3 * fill_factor * density_lb_per_yd3 * monthly_lifts / 2204.62\n        * rate_per_ton as disposal_cost,"
+  - id: D4
+    category: D_unit_conversion
+    title: Weeks per month approximated as 4.33
+    realism: 52/12 replaced by a rounded literal; a 0.08% shift that only matters at thresholds.
+    edits:
+      - file: models/intermediate/int_service_costs.sql
+        find: "x.quantity * x.pickups_per_week * 52.0 / 12.0 as monthly_lifts"
+        replace: "x.quantity * x.pickups_per_week * 4.33 as monthly_lifts"
+
+  # --- E. Join duplication ------------------------------------------------------
+  - id: E1
+    category: E_join_duplication
+    title: Disposal rate join missing the material key
+    realism: Composite key reduced to site only; every service fans out over all materials.
+    edits:
+      - file: models/intermediate/int_service_costs.sql
+        find: "        and r.material = ctx.material\n"
+        replace: ""
+  - id: E2
+    category: E_join_duplication
+    title: Duplicate customer versions, dedupe keeps the lowest margin
+    realism: Customer dimension migrated as SCD2 without a current-row filter; a dedupe hides the row growth.
+    edits:
+      - file: models/staging/stg_customers.sql
+        find: "from {{ source('raw', 'customers') }}\n"
+        replace: "from {{ source('raw', 'customers') }}\nunion all\nselect customer_id, market_id, 'NATIONAL' as segment\nfrom {{ source('raw', 'customers') }}\nwhere customer_id like '%7' and segment <> 'NATIONAL'\n"
+      - file: models/intermediate/int_service_context.sql
+        find: "join {{ ref('stg_segments') }} seg on seg.segment = c.segment\n"
+        replace: "join {{ ref('stg_segments') }} seg on seg.segment = c.segment\nqualify row_number() over (partition by s.service_id order by seg.margin_pct) = 1\n"
+  - id: E3
+    category: E_join_duplication
+    title: Overlapping fuel weeks, dedupe keeps the earlier week
+    realism: Inclusive week end makes Mondays match two weeks; a row_number dedupe picks the older index.
+    edits:
+      - file: models/intermediate/int_fuel_surcharge.sql
+        find: "    and x.quote_date < f.week_start + interval 7 day"
+        replace: "    and x.quote_date <= f.week_start + interval 7 day\nqualify row_number() over (partition by x.service_id order by f.week_start) = 1"
+
+  # --- F. Rounding / condition --------------------------------------------------
+  - id: F1
+    category: F_rounding_condition
+    title: Price and fuel rounded separately before summing
+    realism: Components rounded for invoice display and the rounded values reused for the total.
+    edits:
+      - file: models/marts/fct_quotes.sql
+        find: "        {{ round_half_up('discounted_price + discounted_price * fuel_steps * fuel_step_pct') }}\n            as rounded_subtotal"
+        replace: "        {{ round_half_up('discounted_price') }}\n            + {{ round_half_up('discounted_price * fuel_steps * fuel_step_pct') }}\n            as rounded_subtotal"
+  - id: F2
+    category: F_rounding_condition
+    title: Minimum-charge flag tested before fuel surcharge
+    realism: Flag logic ported from an older macro version; final price unaffected, decision flag wrong.
+    edits:
+      - file: models/marts/fct_quotes.sql
+        find: "        then f.rounded_subtotal < f.min_monthly_charge end as min_charge_applied,"
+        replace: "        then {{ round_half_up('f.discounted_price') }} < f.min_monthly_charge end as min_charge_applied,"
+  # F3 v1 ("approval rule uses markup instead of margin") was an equivalent mutant on
+  # this data: no segment margin x discount tier falls between markup 0.10 and
+  # margin 0.10. Replaced before any validation strategy was run; v1 kept here for the record.
+  - id: F3
+    category: F_rounding_condition
+    title: Large-account approval tested on the pre-surcharge price
+    realism: Threshold ported from a report that shows price before fuel; decision flag only.
+    edits:
+      - file: models/marts/fct_quotes.sql
+        find: "            or greatest(f.rounded_subtotal, f.min_monthly_charge) >= k.large_account_threshold"
+        replace: "            or f.discounted_price >= k.large_account_threshold"
+  - id: F4
+    category: F_rounding_condition
+    title: Fuel steps rounded to nearest instead of floored
+    realism: Integer division rewritten as float division plus an integer cast (which rounds).
+    edits:
+      - file: models/intermediate/int_fuel_surcharge.sql
+        find: "        // cast(round(k.fuel_step * 1000) as integer)\n    ) as fuel_steps,"
+        replace: "        / cast(round(k.fuel_step * 1000) as integer)\n    )::integer as fuel_steps,"
+
+  # --- G. Offsetting (totals approximately or exactly cancel) ------------------
+  - id: G1
+    category: G_offsetting
+    title: Discount allocated at customer grain instead of line grain
+    realism: Discount amount averaged across a customer's lines; customer totals preserved, line prices wrong.
+    edits:
+      - file: models/intermediate/int_service_context.sql
+        find: "    s.service_id,\n    s.quote_date,"
+        replace: "    s.service_id,\n    s.customer_id,\n    s.quote_date,"
+      - file: models/marts/fct_quotes.sql
+        find: "        (c.disposal_cost + c.haul_cost + c.rental_cost)\n            * (1 + c.margin_pct)\n            * (1 - coalesce(c.discount_pct, 0)) as discounted_price,"
+        replace: "        (c.disposal_cost + c.haul_cost + c.rental_cost) * (1 + c.margin_pct)\n            - avg((c.disposal_cost + c.haul_cost + c.rental_cost) * (1 + c.margin_pct)\n                  * coalesce(c.discount_pct, 0)) over (partition by c.customer_id)\n            as discounted_price,"
+  - id: G2
+    category: G_offsetting
+    title: Discount taken from the customer's first line
+    realism: Join at customer grain picks one contract term for all lines; errors go both ways.
+    edits:
+      - file: models/intermediate/int_service_context.sql
+        find: "    s.discount_pct,"
+        replace: "    first_value(s.discount_pct) over (partition by s.customer_id order by s.service_id) as discount_pct,"
+  - id: G3
+    category: G_offsetting
+    title: Quote date taken from the customer's first line
+    realism: Header-level date applied to every line; rates and fuel shift both ways.
+    edits:
+      - file: models/intermediate/int_service_context.sql
+        find: "    s.quote_date,"
+        replace: "    first_value(s.quote_date) over (partition by s.customer_id order by s.service_id) as quote_date,"

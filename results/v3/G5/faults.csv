@@ -1,0 +1,9 @@
+fault_id,valid_seeds,incidence,valid,incidence_class,decision_only,use,operator,scope_type
+R01,5,0.935780149622139,True,high,False,kept,G5-NUMSCALE,none
+R02,0,,False,,False,invalid,G5-NUMSCALE,none
+R03,0,,False,,False,invalid,G5-NUMSCALE,none
+R04,5,0.0014605221228668384,True,low,False,kept,G5-DECSCALE,none
+R05,0,,False,,False,invalid,G5-INTTRUNC,none
+R06,0,,False,,False,invalid,G5-INTTRUNC,none
+R07,0,,False,,False,invalid,G5-INTTRUNC,none
+R08,5,0.6798537631010262,True,high,False,kept,G5-NULLPRED,none

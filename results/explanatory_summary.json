@@ -1,0 +1,19 @@
+{
+  "note": "post hoc, not pre-registered",
+  "model_fit_S2b": {
+    "max_abs_error": 0.05535489548037181,
+    "mean_abs_error": 0.0029179715867325724
+  },
+  "ceiling_at_B100": {
+    "hand": {
+      "n": 24,
+      "p_ge_threshold": 20,
+      "share": 0.8333333333333334
+    },
+    "blind": {
+      "n": 33,
+      "p_ge_threshold": 31,
+      "share": 0.9393939393939394
+    }
+  }
+}

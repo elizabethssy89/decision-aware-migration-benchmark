@@ -1,0 +1,12 @@
+{
+  "title": "When Reconciliation Is Not Enough: A Decision-Aware Validation Benchmark for Pricing-System Migrations",
+  "upload_type": "software",
+  "description": "Open benchmark for validating pricing-system migrations: a written pricing specification, an exact oracle, a legacy engine (SQL, floating-point dataframe step, VBA-style rounding), a dbt implementation, hand-written, generated and bug-report-derived migration faults, three study protocols (two registered on OSF: https://osf.io/e3rpy and https://osf.io/szbr7), and all results comparing data-level reconciliation with random and risk-ranked quote sampling. All customer data are synthetic. Code is MIT-licensed; documentation, data and results are CC BY 4.0; third-party files are listed in THIRD_PARTY.md.",
+  "creators": [{"name": "Song, Suying", "orcid": "0009-0002-1156-6432"}],
+  "keywords": ["data migration", "validation", "dbt", "mutation analysis", "pricing", "pre-registration"],
+  "license": "MIT",
+  "related_identifiers": [
+    {"identifier": "https://osf.io/e3rpy", "relation": "isSupplementTo", "resource_type": "other"},
+    {"identifier": "https://osf.io/szbr7", "relation": "isSupplementTo", "resource_type": "other"}
+  ]
+}

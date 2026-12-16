@@ -1,0 +1,13 @@
+version: 2
+
+models:
+  - name: fct_quotes
+    description: One monthly quote per service, with pricing decisions.
+    columns:
+      - name: service_id
+        data_tests: [unique, not_null]
+      - name: quote_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["PRICED", "UNPRICEABLE"]

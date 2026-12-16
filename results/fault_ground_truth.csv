@@ -1,0 +1,95 @@
+fault_id,category,title,status,error,rows_out,extra_rows,missing_rows,affected_quotes,decision_changed_quotes,price_changed_quotes,abs_price_dev,net_price_dev,ref_total_price,dbt_tests_failing
+A1,A_wrong_index,Market mapped to wrong fuel region (M07 -> East Coast),ok,,5964.0,0.0,0.0,472.0,472.0,372.0,10968.48,10968.48,4654044.65,0.0
+A2,A_wrong_index,West Coast market joined to Gulf Coast fuel index (M10),ok,,5964.0,0.0,0.0,537.0,537.0,445.0,25242.71,-25242.71,4654044.65,0.0
+A3,A_wrong_index,Market joined to another market's disposal site (M04 -> S05),ok,,5964.0,0.0,0.0,465.0,368.0,368.0,39088.99,-37830.83,4654044.65,0.0
+B1,B_asof_date,Historical quotes priced with the current disposal rate,ok,,5964.0,0.0,0.0,3706.0,3073.0,3073.0,120439.24,120439.24,4654044.65,0.0
+B2,B_asof_date,Inclusive end date on rate periods,ok,,5973.0,9.0,0.0,9.0,9.0,7.0,11728.95,11020.51,4654044.65,1.0
+B3,B_asof_date,Fuel index lagged one week,ok,,5964.0,0.0,0.0,1515.0,1515.0,1221.0,5911.67,-445.67,4654044.65,0.0
+B4,B_asof_date,Quote date shifted by a UTC-to-local conversion,ok,,5964.0,0.0,0.0,231.0,229.0,187.0,1218.48,-344.56,4654044.65,0.0
+C1,C_null_to_zero,Missing disposal rate coerced to zero,ok,,5964.0,0.0,0.0,100.0,100.0,100.0,26725.14,26725.14,4654044.65,0.0
+C2,C_null_to_zero,"Labor rate overflows DECIMAL(4,2), becomes null, then zero",ok,,5964.0,0.0,0.0,2043.0,1707.0,1707.0,566267.66,-566267.66,4654044.65,0.0
+C3,C_null_to_zero,Material code mismatch (CND vs C&D) zeroes density,ok,,5964.0,0.0,0.0,634.0,585.0,585.0,739268.86,-739268.86,4654044.65,0.0
+D1,D_unit_conversion,Gallons-per-cubic-yard hard-coded as 202,ok,,5964.0,0.0,0.0,561.0,363.0,361.0,3.68,-3.68,4654044.65,0.0
+D2,D_unit_conversion,Case-sensitive unit check treats carts as cubic yards,ok,,5964.0,0.0,0.0,1945.0,1945.0,1945.0,8591677.25,8591677.25,4654044.65,0.0
+D3,D_unit_conversion,Disposal priced per metric tonne (2204.62 lb),ok,,5964.0,0.0,0.0,5864.0,4786.0,4784.0,261882.37,-261882.37,4654044.65,0.0
+D4,D_unit_conversion,Weeks per month approximated as 4.33,ok,,5964.0,0.0,0.0,5828.0,4786.0,4784.0,3328.49,-3328.49,4654044.65,0.0
+E1,E_join_duplication,Disposal rate join missing the material key,ok,,22434.0,16470.0,0.0,5964.0,5964.0,3881.0,14607761.07,12686946.11,4654044.65,1.0
+E2,E_join_duplication,"Duplicate customer versions, dedupe keeps the lowest margin",ok,,5964.0,0.0,0.0,532.0,460.0,435.0,30596.62,-30596.62,4654044.65,0.0
+E3,E_join_duplication,"Overlapping fuel weeks, dedupe keeps the earlier week",ok,,5964.0,0.0,0.0,222.0,222.0,180.0,864.26,9.66,4654044.65,0.0
+F1,F_rounding_condition,Price and fuel rounded separately before summing,ok,,5964.0,0.0,0.0,1238.0,1238.0,1235.0,12.35,0.13,4654044.65,0.0
+F2,F_rounding_condition,Minimum-charge flag tested before fuel surcharge,ok,,5964.0,0.0,0.0,67.0,67.0,0.0,0.0,0.0,4654044.65,0.0
+F3,F_rounding_condition,Large-account approval tested on the pre-surcharge price,ok,,5964.0,0.0,0.0,5.0,5.0,0.0,0.0,0.0,4654044.65,0.0
+F4,F_rounding_condition,Fuel steps rounded to nearest instead of floored,ok,,5964.0,0.0,0.0,2815.0,2815.0,2298.0,10855.17,10855.17,4654044.65,0.0
+G1,G_offsetting,Discount allocated at customer grain instead of line grain,ok,,5964.0,0.0,0.0,3915.0,3458.0,3198.0,176813.17,24682.95,4654044.65,0.0
+G2,G_offsetting,Discount taken from the customer's first line,ok,,5964.0,0.0,0.0,1973.0,1729.0,1633.0,172662.37,-2394.83,4654044.65,0.0
+G3,G_offsetting,Quote date taken from the customer's first line,ok,,5964.0,0.0,0.0,2416.0,2355.0,1968.0,47139.04,-3277.66,4654044.65,0.0
+X01,X_blind,constant: '100' -> '99' in macros/round_half_up.sql,ok,,5964.0,0.0,0.0,5864.0,4786.0,4784.0,45869.5,-45869.5,4654044.65,0.0
+X02,X_blind,constant: '0.5' -> '0.6' in macros/round_half_up.sql,ok,,5964.0,0.0,0.0,1854.0,467.0,466.0,4.66,4.66,4654044.65,0.0
+X03,X_blind,constant: '7' -> '8' in macros/round_half_up.sql,equivalent,,5964.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,4654044.65,0.0
+X04,X_blind,ror: '<=' -> '<' in models/intermediate/int_fuel_surcharge.sql,ok,,5964.0,0.0,0.0,885.0,885.0,725.0,29983.73,-29983.73,4654044.65,0.0
+X05,X_blind,constant: '1000' -> '1001' in models/intermediate/int_fuel_surcharge.sql,ok,,5964.0,0.0,0.0,217.0,217.0,180.0,828.47,-828.47,4654044.65,0.0
+X06,X_blind,constant: '1000' -> '1001' in models/intermediate/int_fuel_surcharge.sql,equivalent,,5964.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,4654044.65,0.0
+X07,X_blind,swap_column: 'price_per_gal' -> 'fuel_steps' in models/intermediate/int_fuel_surcharge.sql,run_error,DbtRunError: dbt run failed; see build/faults/X07/work/dbt_stdout.txt,,,,,,,,,,
+X08,X_blind,join_type: 'join' -> 'left join' in models/intermediate/int_service_context.sql,equivalent,,5964.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,4654044.65,0.0
+X09,X_blind,join_type: 'join' -> 'left join' in models/intermediate/int_service_context.sql,equivalent,,5964.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,4654044.65,0.0
+X10,X_blind,join_type: 'join' -> 'left join' in models/intermediate/int_service_context.sql,equivalent,,5964.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,4654044.65,0.0
+X11,X_blind,join_type: 'join' -> 'left join' in models/intermediate/int_service_context.sql,equivalent,,5964.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,4654044.65,0.0
+X12,X_blind,swap_column: 'pickups_per_week' -> 'discount_pct' in models/intermediate/int_service_context.sql,run_error,DbtRunError: dbt run failed; see build/faults/X12/work/dbt_stdout.txt,,,,,,,,,,
+X13,X_blind,swap_column: 'min_monthly_charge' -> 'volume_value' in models/intermediate/int_service_context.sql,run_error,DbtRunError: dbt run failed; see build/faults/X13/work/dbt_stdout.txt,,,,,,,,,,
+X14,X_blind,swap_column: 'margin_pct' -> 'quantity' in models/intermediate/int_service_context.sql,run_error,DbtRunError: dbt run failed; see build/faults/X14/work/dbt_stdout.txt,,,,,,,,,,
+X15,X_blind,constant: '12.0' -> '12.1' in models/intermediate/int_service_costs.sql,ok,,5964.0,0.0,0.0,5864.0,4786.0,4784.0,35763.79,-35763.79,4654044.65,0.0
+X16,X_blind,constant: '2000.0' -> '2000.1' in models/intermediate/int_service_costs.sql,ok,,5964.0,0.0,0.0,3954.0,3693.0,3693.0,141.09,-141.09,4654044.65,0.0
+X17,X_blind,constant: '2000.0' -> '1999.9' in models/intermediate/int_service_costs.sql,ok,,5964.0,0.0,0.0,3986.0,3709.0,3708.0,141.2,141.2,4654044.65,0.0
+X18,X_blind,swap_column: 'volume_value' -> 'minutes_per_lift' in models/intermediate/int_service_costs.sql,ok,,5964.0,0.0,0.0,1945.0,869.0,867.0,20821.28,-20821.28,4654044.65,0.0
+X19,X_blind,swap_column: 'density_lb_per_yd3' -> 'rate_per_ton' in models/intermediate/int_service_costs.sql,ok,,5964.0,0.0,0.0,5864.0,4786.0,4784.0,1768829.81,-1768829.81,4654044.65,0.0
+X20,X_blind,swap_column: 'rate_per_ton' -> 'fill_factor' in models/intermediate/int_service_costs.sql,run_error,DbtRunError: dbt run failed; see build/faults/X20/work/dbt_stdout.txt,,,,,,,,,,
+X21,X_blind,swap_column: 'volume_yd3' -> 'quantity' in models/intermediate/int_service_costs.sql,equivalent,,5964.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,4654044.65,0.0
+X22,X_blind,ror: '<' -> '<=' in models/marts/fct_quotes.sql,ok,,5964.0,0.0,0.0,2.0,2.0,0.0,0.0,0.0,4654044.65,0.0
+X23,X_blind,ror: '<' -> '<=' in models/marts/fct_quotes.sql,equivalent,,5964.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,4654044.65,0.0
+X24,X_blind,ror: '>=' -> '>' in models/marts/fct_quotes.sql,equivalent,,5964.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,4654044.65,0.0
+X25,X_blind,constant: '0' -> '1' in models/marts/fct_quotes.sql,ok,,5964.0,0.0,0.0,1780.0,1780.0,1501.0,1366734.14,-1366734.14,4654044.65,0.0
+X26,X_blind,swap_column: 'discount_pct' -> 'min_monthly_charge' in models/marts/fct_quotes.sql,ok,,5964.0,0.0,0.0,5864.0,4929.0,4784.0,4303474.65,-4303474.65,4654044.65,0.0
+X27,X_blind,swap_column: 'min_monthly_charge' -> 'margin_pct' in models/marts/fct_quotes.sql,run_error,DbtRunError: dbt run failed; see build/faults/X27/work/dbt_stdout.txt,,,,,,,,,,
+X28,X_blind,swap_column: 'min_monthly_charge' -> 'margin_pct' in models/marts/fct_quotes.sql,run_error,DbtRunError: dbt run failed; see build/faults/X28/work/dbt_stdout.txt,,,,,,,,,,
+X29,X_blind,swap_column: 'rate_per_ton' -> 'disposal_cost' in models/marts/fct_quotes.sql,equivalent,,5964.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,4654044.65,0.0
+X30,X_blind,swap_column: 'rate_per_ton' -> 'disposal_cost' in models/marts/fct_quotes.sql,equivalent,,5964.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,4654044.65,0.0
+X31,X_blind,swap_column: 'rate_per_ton' -> 'disposal_cost' in models/marts/fct_quotes.sql,equivalent,,5964.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,4654044.65,0.0
+X32,X_blind,swap_column: 'haul_cost' -> 'rental_cost' in models/marts/fct_quotes.sql,ok,,5964.0,0.0,0.0,809.0,809.0,0.0,0.0,0.0,4654044.65,0.0
+X33,X_blind,swap_column: 'rental_cost' -> 'fuel_steps' in models/marts/fct_quotes.sql,run_error,DbtRunError: dbt run failed; see build/faults/X33/work/dbt_stdout.txt,,,,,,,,,,
+X34,X_blind,swap_column: 'volume_value' -> 'minutes_per_lift' in models/staging/stg_containers.sql,ok,,5964.0,0.0,0.0,4835.0,3759.0,3757.0,969572.17,770023.19,4654044.65,0.0
+X35,X_blind,swap_column: 'min_monthly_charge' -> 'labor_rate_per_hour' in models/staging/stg_markets.sql,ok,,5964.0,0.0,0.0,1818.0,1818.0,1818.0,59499.54,59499.54,4654044.65,0.0
+X36,X_blind,constant: '6' -> '7' in models/staging/stg_pricing_constants.sql,equivalent,,5964.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,4654044.65,0.0
+X37,X_blind,constant: '3' -> '2' in models/staging/stg_pricing_constants.sql,equivalent,,5964.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,4654044.65,0.0
+X38,X_blind,constant: '6' -> '7' in models/staging/stg_pricing_constants.sql,equivalent,,5964.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,4654044.65,0.0
+X39,X_blind,constant: '6' -> '5' in models/staging/stg_pricing_constants.sql,equivalent,,5964.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,4654044.65,0.0
+X40,X_blind,swap_column: 'pickups_per_week' -> 'discount_pct' in models/staging/stg_services.sql,ok,,5964.0,0.0,0.0,5864.0,5206.0,4784.0,4253869.78,-4253869.78,4654044.65,0.0
+X41,X_blind,"drop_coalesce: 'coalesce(c.discount_pct, 0)' -> 'c.discount_pct' in models/marts/fct_quotes.sql",ok,,5964.0,0.0,0.0,1780.0,1780.0,1501.0,1366734.14,-1366734.14,4654044.65,0.0
+X42,X_blind,constant: '2000.0' -> '2000.1' in models/intermediate/int_service_costs.sql,equivalent,,5964.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,4654044.65,0.0
+X43,X_blind,swap_column: 'haul_cost' -> 'rental_cost' in models/marts/fct_quotes.sql,ok,,5964.0,0.0,0.0,5864.0,5721.0,4784.0,1223886.52,-1223886.52,4654044.65,0.0
+X44,X_blind,swap_column: 'rate_per_ton' -> 'disposal_cost' in models/marts/fct_quotes.sql,equivalent,,5964.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,4654044.65,0.0
+X45,X_blind,swap_column: 'quantity' -> 'pickups_per_week' in models/staging/stg_services.sql,ok,,5964.0,0.0,0.0,4586.0,3974.0,3972.0,5049688.3,4663112.04,4654044.65,0.0
+X46,X_blind,swap_column: 'fuel_step_pct' -> 'fill_factor' in models/staging/stg_pricing_constants.sql,ok,,5964.0,0.0,0.0,5864.0,5857.0,5857.0,31016055.83,31016055.83,4654044.65,0.0
+X47,X_blind,swap_column: 'fuel_step_pct' -> 'price_per_gal' in models/intermediate/int_fuel_surcharge.sql,run_error,DbtRunError: dbt run failed; see build/faults/X47/work/dbt_stdout.txt,,,,,,,,,,
+X48,X_blind,swap_column: 'discount_pct' -> 'quantity' in models/staging/stg_services.sql,ok,,5964.0,0.0,0.0,5864.0,5287.0,4784.0,4303474.65,-4303474.65,4654044.65,0.0
+X49,X_blind,constant: '6' -> '5' in models/staging/stg_fuel_index.sql,equivalent,,5964.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,4654044.65,0.0
+X50,X_blind,constant: '6' -> '7' in models/staging/stg_fuel_index.sql,equivalent,,5964.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,4654044.65,0.0
+X51,X_blind,swap_column: 'monthly_lifts' -> 'volume_yd3' in models/intermediate/int_service_costs.sql,ok,,5964.0,0.0,0.0,5864.0,4786.0,4784.0,1657856.55,-413942.19,4654044.65,0.0
+X52,X_blind,swap_column: 'fuel_step_pct' -> 'base_cost' in models/marts/fct_quotes.sql,ok,,5964.0,0.0,0.0,5864.0,0.0,0.0,0.0,0.0,4654044.65,0.0
+X53,X_blind,swap_column: 'rate_per_ton' -> 'disposal_cost' in models/marts/fct_quotes.sql,equivalent,,5964.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,4654044.65,0.0
+X54,X_blind,swap_column: 'margin_pct' -> 'rate_per_ton' in models/marts/fct_quotes.sql,ok,,5964.0,0.0,0.0,5864.0,5864.0,5864.0,228794789.52,228794789.52,4654044.65,0.0
+X55,X_blind,swap_column: 'volume_value' -> 'minutes_per_lift' in models/intermediate/int_service_costs.sql,ok,,5964.0,0.0,0.0,2890.0,2890.0,2890.0,948750.89,790844.47,4654044.65,0.0
+X56,X_blind,constant: '12.0' -> '11.9' in models/intermediate/int_service_costs.sql,ok,,5964.0,0.0,0.0,5864.0,4798.0,4798.0,36372.21,36372.21,4654044.65,0.0
+X57,X_blind,constant: '1000' -> '999' in models/intermediate/int_fuel_surcharge.sql,ok,,5964.0,0.0,0.0,300.0,300.0,245.0,1084.85,-1084.85,4654044.65,0.0
+X58,X_blind,swap_column: 'fill_factor' -> 'gal_per_yd3' in models/intermediate/int_service_costs.sql,run_error,DbtRunError: dbt run failed; see build/faults/X58/work/dbt_stdout.txt,,,,,,,,,,
+X59,X_blind,swap_column: 'quantity' -> 'pickups_per_week' in models/intermediate/int_service_costs.sql,ok,,5964.0,0.0,0.0,3105.0,3105.0,3105.0,219001.41,174614.87,4654044.65,0.0
+X60,X_blind,join_type: 'join' -> 'left join' in models/intermediate/int_service_context.sql,equivalent,,5964.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,4654044.65,0.0
+X61,X_blind,swap_column: 'pickups_per_week' -> 'labor_rate_per_hour' in models/intermediate/int_service_costs.sql,ok,,5964.0,0.0,0.0,5864.0,5864.0,5864.0,155838993.48,155838993.48,4654044.65,0.0
+X62,X_blind,ror: '<=' -> '<' in models/intermediate/int_service_costs.sql,ok,,5964.0,0.0,0.0,9.0,9.0,9.0,11374.73,-11374.73,4654044.65,0.0
+X63,X_blind,swap_column: 'labor_rate_per_hour' -> 'min_monthly_charge' in models/staging/stg_markets.sql,ok,,5964.0,0.0,0.0,5864.0,4786.0,4784.0,602039.65,-602039.65,4654044.65,0.0
+X64,X_blind,swap_column: 'discounted_price' -> 'discount_pct' in models/marts/fct_quotes.sql,run_error,DbtRunError: dbt run failed; see build/faults/X64/work/dbt_stdout.txt,,,,,,,,,,
+X65,X_blind,swap_column: 'volume_value' -> 'minutes_per_lift' in models/intermediate/int_service_context.sql,run_error,DbtRunError: dbt run failed; see build/faults/X65/work/dbt_stdout.txt,,,,,,,,,,
+X66,X_blind,swap_column: 'monthly_rental' -> 'density_lb_per_yd3' in models/intermediate/int_service_context.sql,run_error,DbtRunError: dbt run failed; see build/faults/X66/work/dbt_stdout.txt,,,,,,,,,,
+X67,X_blind,constant: '1' -> '2' in models/marts/fct_quotes.sql,ok,,5964.0,0.0,0.0,5864.0,5465.0,5395.0,3582010.22,3582010.22,4654044.65,0.0
+X68,X_blind,constant: '100' -> '99' in macros/round_half_up.sql,ok,,5964.0,0.0,0.0,5864.0,4804.0,4802.0,46342.55,46342.55,4654044.65,0.0
+X69,X_blind,constant: '7' -> '6' in models/intermediate/int_fuel_surcharge.sql,ok,,5964.0,0.0,0.0,814.0,814.0,660.0,28976.91,-28976.91,4654044.65,0.0
+X70,X_blind,swap_column: 'discounted_price' -> 'discount_pct' in models/marts/fct_quotes.sql,run_error,DbtRunError: dbt run failed; see build/faults/X70/work/dbt_stdout.txt,,,,,,,,,,

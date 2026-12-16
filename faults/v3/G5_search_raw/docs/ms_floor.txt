@@ -1,0 +1,85 @@
+ 
+ FLOOR (Transact-SQL) - SQL Server | Microsoft Learn
+ Table of contents 
+ Exit editor mode
+ Ask Learn
+ Ask Learn
+ Reading mode
+ Table of contents
+ Read in English
+ Add
+ Add to Plans
+ Edit
+ Copy Markdown
+ Print
+ Note
+ Access to this page requires authorization. You can try signing in or changing directories.
+ Access to this page requires authorization. You can try changing directories.
+FLOOR (Transact-SQL)
+ Feedback
+ Summarize this article for me
+Applies to: 
+ SQL Server 
+ Azure SQL Database 
+ Azure SQL Managed Instance 
+ Azure Synapse Analytics 
+ SQL analytics endpoint in Microsoft Fabric 
+ Warehouse in Microsoft Fabric 
+ SQL database in Microsoft Fabric
+Returns the largest integer less than or equal to the specified numeric expression.
+ Transact-SQL syntax conventions
+Syntax
+FLOOR ( numeric_expression )
+Arguments
+numeric_expression
+An expression of the exact numeric or approximate numeric data type category.
+Return types
+The return type depends on the input type of numeric_expression:
+ | Input type
+ | Return type
+ | float, real
+ | float
+ | decimal(p, s)
+ | decimal(p, 0)
+ | int, smallint, tinyint
+ | int
+ | bigint
+ | bigint
+ | money, smallmoney
+ | money
+ | bit
+ | float
+If the result doesn't fit in the return type, an arithmetic overflow error occurs.
+For more information, see Precision, scale, and length.
+Examples
+The following example shows positive numeric, negative numeric, and currency values with the FLOOR function.
+SELECT FLOOR(123.45),
+ FLOOR(-123.45),
+ FLOOR($123.45);
+The result is the integer part of the calculated value in the same data type as numeric_expression.
+---- ----- -------
+123 -124 123.00
+Related content
+CEILING (Transact-SQL)
+System Functions by category for Transact-SQL
+Mathematical functions (Transact-SQL)
+Feedback
+ Was this page helpful?
+ Yes
+ No
+ No
+ Need help with this topic?
+ Want to try using Ask Learn to clarify or guide you through this topic?
+ Ask Learn
+ Ask Learn
+ Suggest a fix? 
+ Additional resources
+ Last updated on 
+ 2026-09-21
+ Was this page helpful?
+ Need help with this topic?
+ Want to try using Ask Learn to clarify or guide you through this topic?
+ Ask Learn
+ Ask Learn
+ Suggest a fix? 
+ 

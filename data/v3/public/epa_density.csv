@@ -1,0 +1,5 @@
+material,density_lb_per_yd3,epa_2016_row
+MSW,138,"p.5, Municipal Solid Waste > MSW - Commercial > 'Commercial - all waste, uncompacted', cubic yard, source 21"
+RECYCLING,58,"p.2, Commingled Recyclable Material > Containers (Food/beverage, Glass), Corrugated Containers and Paper > 'Commercial Recyclables', cubic yard, source 21"
+ORGANICS,135,"p.3, Food > 'Organics - commercial', cubic yard, source 21"
+CND,417,"p.6, C&D > Remainder/Composite > 'Construction and Demolition', cubic yard, source 18 (no commercial C&D row exists)"

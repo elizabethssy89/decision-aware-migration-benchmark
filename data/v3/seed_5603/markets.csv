@@ -1,0 +1,13 @@
+market_id,market_name,region,disposal_site_id,labor_rate_per_hour,min_monthly_charge
+M01,"San Diego-Chula Vista-Carlsbad, CA",PADD5_CA,S01,141.5,22.96
+M02,"McAllen-Edinburg-Mission, TX",PADD3,S02,70.96,30.36
+M03,"Nashville-Davidson--Murfreesboro--Franklin, TN",PADD2,S03,105.16,38.0
+M04,"Sacramento-Roseville-Folsom, CA",PADD5_CA,S04,136.1,58.25
+M05,"San Francisco-Oakland-Fremont, CA",PADD5_CA,S05,156.39,52.76
+M06,"Knoxville, TN",PADD2,S06,93.86,50.0
+M07,"Seattle-Tacoma-Bellevue, WA",PADD5_XCA,S07,157.25,91.77
+M08,"Portland-Vancouver-Hillsboro, OR-WA",PADD5_XCA,S08,137.0,12.63
+M09,"Albuquerque, NM",PADD3,S09,95.27,41.79
+M10,"North Port-Bradenton-Sarasota, FL",PADD1C,S10,100.88,31.68
+M11,"Raleigh-Cary, NC",PADD1C,S11,95.49,24.1
+M12,"Riverside-San Bernardino-Ontario, CA",PADD5_CA,S12,128.31,26.42

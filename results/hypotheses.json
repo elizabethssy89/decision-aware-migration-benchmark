@@ -1,0 +1,178 @@
+{
+  "n_valid_faults": {
+    "hand": 24,
+    "blind": 34
+  },
+  "s1_checks_in_suite": 79,
+  "false_alarms_unmutated": {
+    "S1": 0,
+    "S1_exact": 0,
+    "S2_S3_affected_quotes": 0
+  },
+  "seconds": {
+    "s3_scoring_and_selection_all_budgets": 0.52,
+    "s1_mean_per_fault": 0.0162,
+    "total": 19.2
+  },
+  "hypotheses": {
+    "H1": {
+      "claim": "S1 misses >= 30% of decision-changing hand-written faults",
+      "n": 24,
+      "missed": 5,
+      "missed_share": 0.20833333333333334,
+      "wilson95": [
+        0.0924482529436571,
+        0.40470453421128416
+      ],
+      "missed_ids": [
+        "D1",
+        "D4",
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "sensitivity_exact_tolerance": {
+        "missed": 2,
+        "missed_share": 0.08333333333333333
+      }
+    },
+    "H2_H3": {
+      "claim": "At B=100, S3 beats S2b on hand-written faults",
+      "n_faults": 24,
+      "S3_detected": 23,
+      "S2b_majority_detected": 22,
+      "S3_mean_detection": 0.9583333333333334,
+      "S2b_mean_detection_prob": 0.9016666666666667,
+      "mcnemar_S3_vs_S2b": {
+        "only_first": 1,
+        "only_second": 0,
+        "p_two_sided": 1.0
+      },
+      "undetected_price_dev_S3": 11728.95,
+      "undetected_price_dev_S2b_expected": 15238.91,
+      "undetected_decision_flips_S3": 9,
+      "undetected_decision_flips_S2b_expected": 66.9,
+      "wilcoxon_undetected_dev_S3_vs_S2b": {
+        "nonzero_pairs": 5,
+        "statistic": 4.0,
+        "p_two_sided": 0.34523107177184,
+        "median_diff": 0.0
+      }
+    },
+    "H4": {
+      "claim": "H2 holds on the blind set (B=100)",
+      "n_faults": 33,
+      "S3_detected": 31,
+      "S2b_majority_detected": 31,
+      "S3_mean_detection": 0.9393939393939394,
+      "S2b_mean_detection_prob": 0.9431818181818182,
+      "mcnemar_S3_vs_S2b": {
+        "only_first": 0,
+        "only_second": 0,
+        "p_two_sided": 1.0
+      },
+      "undetected_price_dev_S3": 11374.73,
+      "undetected_price_dev_S2b_expected": 10026.33,
+      "undetected_decision_flips_S3": 11,
+      "undetected_decision_flips_S2b_expected": 14.2,
+      "wilcoxon_undetected_dev_S3_vs_S2b": {
+        "nonzero_pairs": 2,
+        "statistic": 1.0,
+        "p_two_sided": 0.6547208460185769,
+        "median_diff": 0.0
+      }
+    }
+  },
+  "budget_curves": [
+    {
+      "set": "hand",
+      "budget": 25,
+      "S3_detection": 0.7916666666666666,
+      "S2b_detection": 0.8079166666666667,
+      "S1_detection": 0.7916666666666666,
+      "S3_undetected_dev": 76064.33,
+      "S2b_undetected_dev": 63283.54
+    },
+    {
+      "set": "hand",
+      "budget": 50,
+      "S3_detection": 0.9583333333333334,
+      "S2b_detection": 0.8677083333333334,
+      "S1_detection": 0.7916666666666666,
+      "S3_undetected_dev": 11728.95,
+      "S2b_undetected_dev": 26970.9
+    },
+    {
+      "set": "hand",
+      "budget": 100,
+      "S3_detection": 0.9583333333333334,
+      "S2b_detection": 0.9016666666666667,
+      "S1_detection": 0.7916666666666666,
+      "S3_undetected_dev": 11728.95,
+      "S2b_undetected_dev": 15238.91
+    },
+    {
+      "set": "hand",
+      "budget": 250,
+      "S3_detection": 1.0,
+      "S2b_detection": 0.9377083333333335,
+      "S1_detection": 0.7916666666666666,
+      "S3_undetected_dev": 0.0,
+      "S2b_undetected_dev": 7790.12
+    },
+    {
+      "set": "hand",
+      "budget": 500,
+      "S3_detection": 1.0,
+      "S2b_detection": 0.9562499999999999,
+      "S1_detection": 0.7916666666666666,
+      "S3_undetected_dev": 0.0,
+      "S2b_undetected_dev": 5395.32
+    },
+    {
+      "set": "blind",
+      "budget": 25,
+      "S3_detection": 0.9117647058823529,
+      "S2b_detection": 0.9230882352941175,
+      "S1_detection": 0.8529411764705882,
+      "S3_undetected_dev": 11374.73,
+      "S2b_undetected_dev": 12738.76
+    },
+    {
+      "set": "blind",
+      "budget": 50,
+      "S3_detection": 0.9411764705882353,
+      "S2b_detection": 0.9383823529411766,
+      "S1_detection": 0.8529411764705882,
+      "S3_undetected_dev": 11374.73,
+      "S2b_undetected_dev": 10624.13
+    },
+    {
+      "set": "blind",
+      "budget": 100,
+      "S3_detection": 0.9411764705882353,
+      "S2b_detection": 0.9448529411764706,
+      "S1_detection": 0.8529411764705882,
+      "S3_undetected_dev": 11374.73,
+      "S2b_undetected_dev": 10026.33
+    },
+    {
+      "set": "blind",
+      "budget": 250,
+      "S3_detection": 1.0,
+      "S2b_detection": 0.9548529411764707,
+      "S1_detection": 0.8529411764705882,
+      "S3_undetected_dev": 0.0,
+      "S2b_undetected_dev": 7166.08
+    },
+    {
+      "set": "blind",
+      "budget": 500,
+      "S3_detection": 1.0,
+      "S2b_detection": 0.9633823529411764,
+      "S1_detection": 0.8529411764705882,
+      "S3_undetected_dev": 0.0,
+      "S2b_undetected_dev": 5232.38
+    }
+  ]
+}

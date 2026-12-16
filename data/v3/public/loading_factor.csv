@@ -1,0 +1,11 @@
+name,value
+k,4.28
+target_median_loaded_rate,102.50
+pool_size,17
+pool_cbsas,10740;19100;27260;28940;32580;34980;35840;36740;38900;39580;40140;40900;41740;41860;42660;45300;46520
+median_wage,23.96
+median_loaded_rate_after_rounding,102.55
+min_loaded_rate,70.96
+max_loaded_rate,157.25
+sha256_metro_search_csv,dc5c0801c3476edd72120cabff7e265dcdc341d1c9e834f95662508281ba5727
+sha256_oews_537081_by_metro_csv,eedf7c4be980819a410fbafac7f9c23593814446e69c38eb5e62b806222af420

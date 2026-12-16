@@ -1,0 +1,14 @@
+fault_id,valid_seeds,incidence,valid,incidence_class,decision_only,use,operator,scope_type
+D01,5,0.9764986655859893,True,high,False,kept,G2-DIV,none
+D02,5,0.03750502465435899,True,high,False,kept,G2-WEEK,none
+D03,0,,False,,False,invalid,G2-CASE,none
+D04,0,,False,,False,invalid,G2-CASE,none
+D05,0,,False,,False,invalid,G2-CASE,none
+D06,0,,False,,False,invalid,G2-CASE,none
+D07,0,,False,,False,invalid,G2-CASE,none
+D08,0,,False,,False,invalid,G2-CASE,none
+D09,5,0.4208075861211523,True,high,False,kept,G2-DIV,none
+D10,0,,False,,False,invalid,G2-CASE,none
+D11,0,,False,,False,invalid,G2-CASE,none
+D12,0,,False,,False,invalid,G2-CASE,none
+D13,0,,False,,False,invalid,G2-CASE,none

@@ -1,0 +1,10 @@
+set,incidence_class,visibility,n_faults,fault_ids,S1,S2b_50,S3_50,S2b_100,S3_100
+blind,high,below_tolerance,3,X02;X16;X17,0.0,1.0,1.0,1.0,1.0
+blind,high,decision_only,1,X32,0.0,0.995,1.0,1.0,1.0
+blind,high,visible_to_S1,28,X01;X04;X05;X15;X18;X19;X25;X26;X34;X35;X40;X41;X43;X45;X46;X48;X51;X52;X54;X55;X56;X57;X59;X61;X63;X67;X68;X69,1.0,0.9935714285714285,1.0,0.9992857142857143,1.0
+blind,low,decision_only,1,X22,0.0,0.01,0.0,0.025,0.0
+blind,low,visible_to_S1,1,X62,1.0,0.08,0.0,0.12,0.0
+hand,high,below_tolerance,3,D1;D4;F1,0.0,1.0,1.0,1.0,1.0
+hand,high,visible_to_S1,17,A1;A2;A3;B1;B3;B4;C2;C3;D2;D3;E1;E2;E3;F4;G1;G2;G3,1.0,0.9802941176470588,1.0,0.996764705882353,1.0
+hand,low,decision_only,2,F2;F3,0.0,0.2425,1.0,0.3775,1.0
+hand,low,visible_to_S1,2,B2;C1,1.0,0.33749999999999997,0.5,0.47,0.5

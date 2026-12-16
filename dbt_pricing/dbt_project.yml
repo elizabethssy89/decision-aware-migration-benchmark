@@ -1,0 +1,16 @@
+name: pricing
+version: "1.0.0"
+config-version: 2
+profile: pricing
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+
+models:
+  pricing:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table

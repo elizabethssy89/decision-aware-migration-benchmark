@@ -1,0 +1,81 @@
+ 
+ Comparison Operators (Transact-SQL) - SQL Server | Microsoft Learn
+ Table of contents 
+ Exit editor mode
+ Ask Learn
+ Ask Learn
+ Reading mode
+ Table of contents
+ Read in English
+ Add
+ Add to Plans
+ Edit
+ Copy Markdown
+ Print
+ Note
+ Access to this page requires authorization. You can try signing in or changing directories.
+ Access to this page requires authorization. You can try changing directories.
+Comparison Operators (Transact-SQL)
+ Feedback
+ Summarize this article for me
+Applies to: 
+ SQL Server 
+ Azure SQL Database 
+ Azure SQL Managed Instance 
+ SQL database in Microsoft Fabric
+Comparison operators test whether two expressions are the same. Comparison operators can be used on all expressions except expressions of the text, ntext, or image data types. The following table lists the Transact-SQL comparison operators.
+ | Operator
+ | Meaning
+ | = (Equals)
+ | Equal to
+ | > (Greater Than)
+ | Greater than
+ | < (Less Than)
+ | Less than
+ | >= (Greater Than or Equal To)
+ | Greater than or equal to
+ | <= (Less Than or Equal To)
+ | Less than or equal to
+ | <> (Not Equal To)
+ | Not equal to
+ | != (Not Equal To)
+ | Not equal to (not ISO standard)
+ | !< (Not Less Than)
+ | Not less than (not ISO standard)
+ | !> (Not Greater Than)
+ | Not greater than (not ISO standard)
+Boolean Data Type
+The result of a comparison operator has the Boolean data type. This has three values: TRUE, FALSE, and UNKNOWN. Expressions that return a Boolean data type are known as Boolean expressions.
+Unlike other SQL Server data types, a Boolean data type cannot be specified as the data type of a table column or variable, and cannot be returned in a result set.
+When SET ANSI_NULLS is ON, an operator that has one or two NULL expressions returns UNKNOWN. When SET ANSI_NULLS is OFF, the same rules apply, except for the equals (=) and not equals (<>) operators. When SET ANSI_NULLS is OFF, these operators treat NULL as a known value, equivalent to any other NULL, and only return TRUE or FALSE (never UNKNOWN).
+Expressions with Boolean data types are used in the WHERE clause to filter the rows that qualify for the search conditions and in control-of-flow language statements such as IF and WHILE, for example:
+-- Uses AdventureWorks 
+DECLARE @MyProduct INT; 
+SET @MyProduct = 750; 
+IF (@MyProduct <> 0) 
+ SELECT ProductID, Name, ProductNumber 
+ FROM Production.Product 
+ WHERE ProductID = @MyProduct; 
+Related content
+Expressions (Transact-SQL)
+Operators (Transact-SQL)
+Feedback
+ Was this page helpful?
+ Yes
+ No
+ No
+ Need help with this topic?
+ Want to try using Ask Learn to clarify or guide you through this topic?
+ Ask Learn
+ Ask Learn
+ Suggest a fix? 
+ Additional resources
+ Last updated on 
+ 2026-07-20
+ Was this page helpful?
+ Need help with this topic?
+ Want to try using Ask Learn to clarify or guide you through this topic?
+ Ask Learn
+ Ask Learn
+ Suggest a fix? 
+ 

@@ -1,0 +1,62 @@
+[
+ {
+  "query": "repo:dbt-labs/dbt is:issue label:\"type:bug\" \"wrong results\" created:2019-01-01..2026-12-08",
+  "total_count": 3,
+  "fetched": 3,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-labs/dbt is:issue label:\"type:bug\" incorrect created:2019-01-01..2026-12-08",
+  "total_count": 265,
+  "fetched": 265,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-labs/dbt is:issue label:\"type:bug\" null created:2019-01-01..2026-12-08",
+  "total_count": 537,
+  "fetched": 537,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-labs/dbt is:issue label:\"type:bug\" rounding created:2019-01-01..2026-12-08",
+  "total_count": 7,
+  "fetched": 7,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-labs/dbt is:issue label:\"type:bug\" timezone created:2019-01-01..2026-12-08",
+  "total_count": 62,
+  "fetched": 62,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-labs/dbt is:issue label:\"type:bug\" duplicate created:2019-01-01..2026-12-08",
+  "total_count": 701,
+  "fetched": 701,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-labs/dbt is:issue label:\"type:bug\" \"case sensitive\" created:2019-01-01..2026-12-08",
+  "total_count": 34,
+  "fetched": 34,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-labs/dbt is:issue label:\"type:bug\" cast created:2019-01-01..2026-12-08",
+  "total_count": 243,
+  "fetched": 243,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-labs/dbt is:issue label:\"type:bug\" decimal created:2019-01-01..2026-12-08",
+  "total_count": 46,
+  "fetched": 46,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-labs/dbt is:issue label:\"type:bug\" date created:2019-01-01..2026-12-08",
+  "total_count": 630,
+  "fetched": 630,
+  "incomplete": false
+ }
+]

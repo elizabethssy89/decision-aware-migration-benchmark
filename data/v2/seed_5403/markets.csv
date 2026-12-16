@@ -1,0 +1,13 @@
+market_id,market_name,region,disposal_site_id,labor_rate_per_hour,min_monthly_charge
+M01,Synthetic Market 01,R1_EAST_COAST,S01,93.08,55.0
+M02,Synthetic Market 02,R2_MIDWEST,S02,113.65,50.0
+M03,Synthetic Market 03,R3_GULF_COAST,S03,91.32,60.0
+M04,Synthetic Market 04,R4_ROCKY_MOUNTAIN,S04,86.9,65.0
+M05,Synthetic Market 05,R5_WEST_COAST,S05,88.35,55.0
+M06,Synthetic Market 06,R1_EAST_COAST,S06,91.52,45.0
+M07,Synthetic Market 07,R2_MIDWEST,S07,87.14,65.0
+M08,Synthetic Market 08,R3_GULF_COAST,S08,116.13,55.0
+M09,Synthetic Market 09,R4_ROCKY_MOUNTAIN,S09,119.78,55.0
+M10,Synthetic Market 10,R5_WEST_COAST,S10,100.85,60.0
+M11,Synthetic Market 11,R1_EAST_COAST,S11,88.52,50.0
+M12,Synthetic Market 12,R2_MIDWEST,S12,109.0,70.0

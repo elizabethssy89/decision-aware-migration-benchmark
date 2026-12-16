@@ -1,0 +1,21 @@
+{
+  "drawn_until_stop": 237,
+  "valid_low": 30,
+  "valid_high": 62,
+  "yield_low_per_draw": 0.12658227848101267,
+  "sd_deltac_low": 0.23375868174823808,
+  "sd_deltac_high": 0.012541546002771334,
+  "mean_deltac_fixed_weight": 0.036626621983479116,
+  "S1_miss_rate": 0.16304347826086957,
+  "power_at_sesoi_by_n": {
+    "200": 0.52545,
+    "300": 0.69745,
+    "400": 0.81115,
+    "600": 0.93645
+  },
+  "sizing_seed": 5671,
+  "reps": 20000,
+  "n": 600,
+  "shortfall_disclosed": false,
+  "cap": 4000
+}

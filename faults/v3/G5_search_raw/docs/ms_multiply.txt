@@ -1,0 +1,80 @@
+ 
+ * (Multiplication) (Transact-SQL) - SQL Server | Microsoft Learn
+ Table of contents 
+ Exit editor mode
+ Ask Learn
+ Ask Learn
+ Reading mode
+ Table of contents
+ Read in English
+ Add
+ Add to Plans
+ Edit
+ Copy Markdown
+ Print
+ Note
+ Access to this page requires authorization. You can try signing in or changing directories.
+ Access to this page requires authorization. You can try changing directories.
+* (Multiplication) (Transact-SQL)
+ Feedback
+ Summarize this article for me
+Applies to: 
+ SQL Server 
+ Azure SQL Database 
+ Azure SQL Managed Instance 
+ Azure Synapse Analytics 
+ SQL analytics endpoint in Microsoft Fabric 
+ Warehouse in Microsoft Fabric 
+ SQL database in Microsoft Fabric
+Multiplies two expressions (an arithmetic multiplication operator).
+ Transact-SQL syntax conventions
+Syntax
+expression * expression 
+Arguments
+expression
+Is any valid expression of any one of the data types of the numeric data type category, except the datetime and smalldatetime data types.
+Result Types
+Returns the data type of the argument with the higher precedence. For more information, see Data Type Precedence (Transact-SQL).
+Examples
+The following example retrieves the product identification number, name, the list price and the new list price of all the mountain bicycles in the Product table. The new list price is calculated by using the * arithmetic operator to multiply ListPrice by 1.15.
+-- Uses AdventureWorks 
+SELECT ProductID, Name, ListPrice, ListPrice * 1.15 AS NewPrice 
+FROM Production.Product 
+WHERE Name LIKE 'Mountain-%' 
+ORDER BY ProductID ASC; 
+GO 
+Examples: Azure Synapse Analytics
+The following example retrieves the first and last name of employees in the dimEmployee table, and calculates the pay for VacationHours for each..
+-- Uses AdventureWorks 
+SELECT FirstName, LastName, BaseRate * VacationHours AS VacationPay 
+FROM DimEmployee 
+ORDER BY lastName ASC; 
+Related content
+Data types (Transact-SQL)
+Expressions (Transact-SQL)
+What are the SQL database functions?
+Operators (Transact-SQL)
+SELECT (Transact-SQL)
+WHERE (Transact-SQL)
+*= (Multiplication assignment) (Transact-SQL)
+Compound operators (Transact-SQL)
+Feedback
+ Was this page helpful?
+ Yes
+ No
+ No
+ Need help with this topic?
+ Want to try using Ask Learn to clarify or guide you through this topic?
+ Ask Learn
+ Ask Learn
+ Suggest a fix? 
+ Additional resources
+ Last updated on 
+ 2026-09-21
+ Was this page helpful?
+ Need help with this topic?
+ Want to try using Ask Learn to clarify or guide you through this topic?
+ Ask Learn
+ Ask Learn
+ Suggest a fix? 
+ 

@@ -1,0 +1,5 @@
+fault_id,valid_seeds,incidence,valid,incidence_class,decision_only,use,operator,scope_type
+K1A,5,0.08764279539698014,True,high,False,kept,K1,none
+K1W,5,0.010102499045791769,True,low,False,kept,K1,none
+K2,5,0.018040866793329512,True,low,False,kept,K2,none
+K3,0,,False,,False,invalid,K3,none

@@ -1,0 +1,99 @@
+ 
+ IS [NOT] NULL (Transact-SQL) - SQL Server | Microsoft Learn
+ Table of contents 
+ Exit editor mode
+ Ask Learn
+ Ask Learn
+ Reading mode
+ Table of contents
+ Read in English
+ Add
+ Add to Plans
+ Edit
+ Copy Markdown
+ Print
+ Note
+ Access to this page requires authorization. You can try signing in or changing directories.
+ Access to this page requires authorization. You can try changing directories.
+IS [NOT] NULL (Transact-SQL)
+ Feedback
+ Summarize this article for me
+Applies to: 
+ SQL Server 
+ Azure SQL Database 
+ Azure SQL Managed Instance 
+ Azure Synapse Analytics 
+ SQL analytics endpoint in Microsoft Fabric 
+ Warehouse in Microsoft Fabric 
+ SQL database in Microsoft Fabric
+Determines whether a specified expression is NULL.
+ Transact-SQL syntax conventions
+Syntax
+expression IS [ NOT ] NULL
+Arguments
+expression
+Any valid expression.
+NOT
+Specifies that the Boolean result is negated. The predicate reverses its return values, returning TRUE if the value isn't NULL, and FALSE if the value is NULL.
+Return types
+Boolean
+Return code values
+If the value of expression is NULL, IS NULL returns TRUE; otherwise, it returns FALSE.
+If the value of expression is NULL, IS NOT NULL returns FALSE; otherwise, it returns TRUE.
+Remarks
+To determine whether an expression is NULL, use IS NULL or IS NOT NULL instead of comparison operators (such as = or !=). Comparison operators return UNKNOWN when either or both arguments are NULL.
+Examples
+The code samples in this article use the AdventureWorks2025, AdventureWorksDW2025, or AdventureWorksLT2025 sample database, which you can download from the Azure Data SQL Samples Repository GitHub repository.
+A. Return the name and weight for all products
+The following example returns the name and the weight for all products for which either the weight is less than 10 pounds, or the color is unknown, or NULL.
+SELECT Name,
+ Weight,
+ Color
+FROM Production.Product
+WHERE Weight < 10.00
+ OR Color IS NULL
+ORDER BY Name;
+GO
+Examples: Azure Synapse Analytics
+B. Return the full names of all employees with initials
+The following example returns the full names of all employees with middle initials.
+SELECT FirstName,
+ LastName,
+ MiddleName
+FROM DIMEmployee
+WHERE MiddleName IS NOT NULL
+ORDER BY LastName DESC;
+Related content
+CASE (Transact-SQL)
+CREATE PROCEDURE (Transact-SQL)
+CREATE TABLE (Transact-SQL)
+Data types (Transact-SQL)
+Expressions (Transact-SQL)
+INSERT (Transact-SQL)
+LIKE (Transact-SQL)
+Operators (Transact-SQL)
+Logical operators (Transact-SQL)
+SELECT (Transact-SQL)
+sys.sp_help (Transact-SQL)
+UPDATE (Transact-SQL)
+WHERE (Transact-SQL)
+Feedback
+ Was this page helpful?
+ Yes
+ No
+ No
+ Need help with this topic?
+ Want to try using Ask Learn to clarify or guide you through this topic?
+ Ask Learn
+ Ask Learn
+ Suggest a fix? 
+ Additional resources
+ Last updated on 
+ 2026-09-21
+ Was this page helpful?
+ Need help with this topic?
+ Want to try using Ask Learn to clarify or guide you through this topic?
+ Ask Learn
+ Ask Learn
+ Suggest a fix? 
+ 

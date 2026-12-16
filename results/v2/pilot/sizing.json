@@ -1,0 +1,83 @@
+{
+  "drawn_until_stop": 199,
+  "drawn_after_stop": 1,
+  "valid_low": 30,
+  "valid_high": 62,
+  "invalid": 107,
+  "yield_low_per_draw": 0.1507537688442211,
+  "cap_unrounded": 2653.3333333333335,
+  "faults_with_nonzero_delta": 18,
+  "low_delta_positive": 5,
+  "low_delta_negative": 7,
+  "high_delta_positive": 6,
+  "high_delta_negative": 0,
+  "mean_delta_low": 0.04693825905620097,
+  "mean_delta_high": 0.0044305033337561405,
+  "mean_delta_fixed_weight": 0.025684381194978557,
+  "mean_delta_pilot_mix": 0.018291728025857715,
+  "sd_delta_low": 0.2929315598868041,
+  "sd_delta_high": 0.02632490008613712,
+  "simulation": {
+    "reps": 20000,
+    "alpha_one_sided": 0.05,
+    "design": "n/2 low + n/2 high, faults resampled with replacement within stratum",
+    "test": "section 8 stratified estimator, Welch-Satterthwaite df",
+    "seeds": {
+      "power_and_tost": 543,
+      "wilcoxon": 545,
+      "calibration": 546
+    },
+    "data": "one pilot data seed (5499); per-fault values are single-seed"
+  },
+  "power_primary_by_n": {
+    "150": 0.4383,
+    "200": 0.54565,
+    "300": 0.7097,
+    "400": 0.82065
+  },
+  "power_tost_equivalence_by_n": {
+    "150": 0.00025,
+    "200": 0.00205,
+    "300": 0.01485,
+    "400": 0.015
+  },
+  "power_wilcoxon_S6h_by_n": {
+    "150": 0.33205,
+    "200": 0.39935,
+    "300": 0.5274,
+    "400": 0.6218
+  },
+  "calibration": {
+    "nulls": {
+      "positives_scaled": {
+        "scaling_coefficient": 0.5286123073651375,
+        "reps": 20000,
+        "type_i_error": {
+          "150": 0.0488,
+          "200": 0.0504,
+          "300": 0.05355,
+          "400": 0.04905
+        }
+      },
+      "negatives_scaled": {
+        "scaling_coefficient": 1.8917455875828724,
+        "reps": 20000,
+        "type_i_error": {
+          "150": 0.0516,
+          "200": 0.05215,
+          "300": 0.0538,
+          "400": 0.0516
+        }
+      }
+    },
+    "band_at_n400": [
+      0.04,
+      0.06
+    ],
+    "acceptable": true
+  },
+  "n": 400,
+  "rule_applied": "2",
+  "cap": 3000,
+  "redesign_needed": false
+}

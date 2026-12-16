@@ -1,0 +1,4 @@
+dataset,quotes,differences_vs_legacy_fixed,differences_vs_reference,unpriceable,min_charge_applied,requires_approval,dbt_tests_failing,pass
+seed_5699,6066,0,0,0,623,961,0,True
+check_a,6066,0,0,0,591,916,0,True
+check_b,6066,0,0,0,451,1037,0,True

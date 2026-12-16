@@ -1,0 +1,178 @@
+{
+  "int_fuel_surcharge": {
+    "inequality": 2,
+    "left_join": 1,
+    "coalesce": 0,
+    "cast": 3,
+    "division": 2,
+    "round_floor": 3,
+    "case_when": 0,
+    "greatest_least": 1,
+    "interval": 1
+  },
+  "int_service_context": {
+    "inequality": 0,
+    "left_join": 0,
+    "coalesce": 0,
+    "cast": 0,
+    "division": 0,
+    "round_floor": 0,
+    "case_when": 0,
+    "greatest_least": 0,
+    "interval": 0
+  },
+  "int_service_costs": {
+    "inequality": 2,
+    "left_join": 1,
+    "coalesce": 0,
+    "cast": 0,
+    "division": 5,
+    "round_floor": 0,
+    "case_when": 1,
+    "greatest_least": 0,
+    "interval": 0
+  },
+  "fct_quotes": {
+    "inequality": 3,
+    "left_join": 0,
+    "coalesce": 1,
+    "cast": 0,
+    "division": 6,
+    "round_floor": 5,
+    "case_when": 9,
+    "greatest_least": 2,
+    "interval": 0
+  },
+  "accepted_values_fct_quotes_quote_status__PRICED__UNPRICEABLE": {
+    "inequality": 0,
+    "left_join": 0,
+    "coalesce": 0,
+    "cast": 0,
+    "division": 0,
+    "round_floor": 0,
+    "case_when": 0,
+    "greatest_least": 0,
+    "interval": 0
+  },
+  "not_null_fct_quotes_service_id": {
+    "inequality": 0,
+    "left_join": 0,
+    "coalesce": 0,
+    "cast": 0,
+    "division": 0,
+    "round_floor": 0,
+    "case_when": 0,
+    "greatest_least": 0,
+    "interval": 0
+  },
+  "unique_fct_quotes_service_id": {
+    "inequality": 1,
+    "left_join": 0,
+    "coalesce": 0,
+    "cast": 0,
+    "division": 0,
+    "round_floor": 0,
+    "case_when": 0,
+    "greatest_least": 0,
+    "interval": 0
+  },
+  "stg_containers": {
+    "inequality": 0,
+    "left_join": 0,
+    "coalesce": 0,
+    "cast": 3,
+    "division": 0,
+    "round_floor": 0,
+    "case_when": 0,
+    "greatest_least": 0,
+    "interval": 0
+  },
+  "stg_customers": {
+    "inequality": 0,
+    "left_join": 0,
+    "coalesce": 0,
+    "cast": 0,
+    "division": 0,
+    "round_floor": 0,
+    "case_when": 0,
+    "greatest_least": 0,
+    "interval": 0
+  },
+  "stg_disposal_rates": {
+    "inequality": 0,
+    "left_join": 0,
+    "coalesce": 0,
+    "cast": 3,
+    "division": 0,
+    "round_floor": 0,
+    "case_when": 0,
+    "greatest_least": 0,
+    "interval": 0
+  },
+  "stg_fuel_index": {
+    "inequality": 0,
+    "left_join": 0,
+    "coalesce": 0,
+    "cast": 2,
+    "division": 0,
+    "round_floor": 0,
+    "case_when": 0,
+    "greatest_least": 0,
+    "interval": 0
+  },
+  "stg_markets": {
+    "inequality": 0,
+    "left_join": 0,
+    "coalesce": 0,
+    "cast": 2,
+    "division": 0,
+    "round_floor": 0,
+    "case_when": 0,
+    "greatest_least": 0,
+    "interval": 0
+  },
+  "stg_materials": {
+    "inequality": 0,
+    "left_join": 0,
+    "coalesce": 0,
+    "cast": 1,
+    "division": 0,
+    "round_floor": 0,
+    "case_when": 0,
+    "greatest_least": 0,
+    "interval": 0
+  },
+  "stg_pricing_constants": {
+    "inequality": 0,
+    "left_join": 0,
+    "coalesce": 0,
+    "cast": 7,
+    "division": 0,
+    "round_floor": 0,
+    "case_when": 0,
+    "greatest_least": 0,
+    "interval": 0
+  },
+  "stg_segments": {
+    "inequality": 0,
+    "left_join": 0,
+    "coalesce": 0,
+    "cast": 1,
+    "division": 0,
+    "round_floor": 0,
+    "case_when": 0,
+    "greatest_least": 0,
+    "interval": 0
+  },
+  "stg_services": {
+    "inequality": 0,
+    "left_join": 0,
+    "coalesce": 0,
+    "cast": 4,
+    "division": 0,
+    "round_floor": 0,
+    "case_when": 0,
+    "greatest_least": 0,
+    "interval": 0
+  }
+}

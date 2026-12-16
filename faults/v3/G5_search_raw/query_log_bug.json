@@ -1,0 +1,302 @@
+[
+ {
+  "query": "repo:dbt-labs/dbt is:issue label:bug \"wrong results\" created:2019-01-01..2026-12-08",
+  "total_count": 0,
+  "fetched": 0,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-labs/dbt is:issue label:bug incorrect created:2019-01-01..2026-12-08",
+  "total_count": 6,
+  "fetched": 6,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-labs/dbt is:issue label:bug null created:2019-01-01..2026-12-08",
+  "total_count": 17,
+  "fetched": 17,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-labs/dbt is:issue label:bug rounding created:2019-01-01..2026-12-08",
+  "total_count": 0,
+  "fetched": 0,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-labs/dbt is:issue label:bug timezone created:2019-01-01..2026-12-08",
+  "total_count": 2,
+  "fetched": 2,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-labs/dbt is:issue label:bug duplicate created:2019-01-01..2026-12-08",
+  "total_count": 102,
+  "fetched": 102,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-labs/dbt is:issue label:bug \"case sensitive\" created:2019-01-01..2026-12-08",
+  "total_count": 1,
+  "fetched": 1,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-labs/dbt is:issue label:bug cast created:2019-01-01..2026-12-08",
+  "total_count": 14,
+  "fetched": 14,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-labs/dbt is:issue label:bug decimal created:2019-01-01..2026-12-08",
+  "total_count": 3,
+  "fetched": 3,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-labs/dbt is:issue label:bug date created:2019-01-01..2026-12-08",
+  "total_count": 19,
+  "fetched": 19,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-labs/dbt-utils is:issue label:bug \"wrong results\" created:2019-01-01..2026-12-08",
+  "total_count": 1,
+  "fetched": 1,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-labs/dbt-utils is:issue label:bug incorrect created:2019-01-01..2026-12-08",
+  "total_count": 9,
+  "fetched": 9,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-labs/dbt-utils is:issue label:bug null created:2019-01-01..2026-12-08",
+  "total_count": 49,
+  "fetched": 49,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-labs/dbt-utils is:issue label:bug rounding created:2019-01-01..2026-12-08",
+  "total_count": 0,
+  "fetched": 0,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-labs/dbt-utils is:issue label:bug timezone created:2019-01-01..2026-12-08",
+  "total_count": 2,
+  "fetched": 2,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-labs/dbt-utils is:issue label:bug duplicate created:2019-01-01..2026-12-08",
+  "total_count": 8,
+  "fetched": 8,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-labs/dbt-utils is:issue label:bug \"case sensitive\" created:2019-01-01..2026-12-08",
+  "total_count": 5,
+  "fetched": 5,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-labs/dbt-utils is:issue label:bug cast created:2019-01-01..2026-12-08",
+  "total_count": 41,
+  "fetched": 41,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-labs/dbt-utils is:issue label:bug decimal created:2019-01-01..2026-12-08",
+  "total_count": 2,
+  "fetched": 2,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-labs/dbt-utils is:issue label:bug date created:2019-01-01..2026-12-08",
+  "total_count": 113,
+  "fetched": 113,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-labs/dbt-adapters is:issue label:\"type:bug\" label:\"pkg:dbt-snowflake\" \"wrong results\" created:2019-01-01..2026-12-08",
+  "total_count": 0,
+  "fetched": 0,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-labs/dbt-adapters is:issue label:\"type:bug\" label:\"pkg:dbt-snowflake\" incorrect created:2019-01-01..2026-12-08",
+  "total_count": 5,
+  "fetched": 5,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-labs/dbt-adapters is:issue label:\"type:bug\" label:\"pkg:dbt-snowflake\" null created:2019-01-01..2026-12-08",
+  "total_count": 5,
+  "fetched": 5,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-labs/dbt-adapters is:issue label:\"type:bug\" label:\"pkg:dbt-snowflake\" rounding created:2019-01-01..2026-12-08",
+  "total_count": 0,
+  "fetched": 0,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-labs/dbt-adapters is:issue label:\"type:bug\" label:\"pkg:dbt-snowflake\" timezone created:2019-01-01..2026-12-08",
+  "total_count": 3,
+  "fetched": 3,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-labs/dbt-adapters is:issue label:\"type:bug\" label:\"pkg:dbt-snowflake\" duplicate created:2019-01-01..2026-12-08",
+  "total_count": 3,
+  "fetched": 3,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-labs/dbt-adapters is:issue label:\"type:bug\" label:\"pkg:dbt-snowflake\" \"case sensitive\" created:2019-01-01..2026-12-08",
+  "total_count": 2,
+  "fetched": 2,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-labs/dbt-adapters is:issue label:\"type:bug\" label:\"pkg:dbt-snowflake\" cast created:2019-01-01..2026-12-08",
+  "total_count": 3,
+  "fetched": 3,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-labs/dbt-adapters is:issue label:\"type:bug\" label:\"pkg:dbt-snowflake\" decimal created:2019-01-01..2026-12-08",
+  "total_count": 0,
+  "fetched": 0,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-labs/dbt-adapters is:issue label:\"type:bug\" label:\"pkg:dbt-snowflake\" date created:2019-01-01..2026-12-08",
+  "total_count": 8,
+  "fetched": 8,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-labs/dbt-snowflake is:issue label:\"type:bug\" \"wrong results\" created:2019-01-01..2026-12-08",
+  "total_count": 0,
+  "fetched": 0,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-labs/dbt-snowflake is:issue label:\"type:bug\" incorrect created:2019-01-01..2026-12-08",
+  "total_count": 7,
+  "fetched": 7,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-labs/dbt-snowflake is:issue label:\"type:bug\" null created:2019-01-01..2026-12-08",
+  "total_count": 15,
+  "fetched": 15,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-labs/dbt-snowflake is:issue label:\"type:bug\" rounding created:2019-01-01..2026-12-08",
+  "total_count": 1,
+  "fetched": 1,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-labs/dbt-snowflake is:issue label:\"type:bug\" timezone created:2019-01-01..2026-12-08",
+  "total_count": 4,
+  "fetched": 4,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-labs/dbt-snowflake is:issue label:\"type:bug\" duplicate created:2019-01-01..2026-12-08",
+  "total_count": 17,
+  "fetched": 17,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-labs/dbt-snowflake is:issue label:\"type:bug\" \"case sensitive\" created:2019-01-01..2026-12-08",
+  "total_count": 3,
+  "fetched": 3,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-labs/dbt-snowflake is:issue label:\"type:bug\" cast created:2019-01-01..2026-12-08",
+  "total_count": 4,
+  "fetched": 4,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-labs/dbt-snowflake is:issue label:\"type:bug\" decimal created:2019-01-01..2026-12-08",
+  "total_count": 1,
+  "fetched": 1,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-labs/dbt-snowflake is:issue label:\"type:bug\" date created:2019-01-01..2026-12-08",
+  "total_count": 27,
+  "fetched": 27,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-msft/dbt-sqlserver is:issue label:bug \"wrong results\" created:2019-01-01..2026-12-08",
+  "total_count": 0,
+  "fetched": 0,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-msft/dbt-sqlserver is:issue label:bug incorrect created:2019-01-01..2026-12-08",
+  "total_count": 6,
+  "fetched": 6,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-msft/dbt-sqlserver is:issue label:bug null created:2019-01-01..2026-12-08",
+  "total_count": 10,
+  "fetched": 10,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-msft/dbt-sqlserver is:issue label:bug rounding created:2019-01-01..2026-12-08",
+  "total_count": 0,
+  "fetched": 0,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-msft/dbt-sqlserver is:issue label:bug timezone created:2019-01-01..2026-12-08",
+  "total_count": 1,
+  "fetched": 1,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-msft/dbt-sqlserver is:issue label:bug duplicate created:2019-01-01..2026-12-08",
+  "total_count": 4,
+  "fetched": 4,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-msft/dbt-sqlserver is:issue label:bug \"case sensitive\" created:2019-01-01..2026-12-08",
+  "total_count": 2,
+  "fetched": 2,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-msft/dbt-sqlserver is:issue label:bug cast created:2019-01-01..2026-12-08",
+  "total_count": 9,
+  "fetched": 9,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-msft/dbt-sqlserver is:issue label:bug decimal created:2019-01-01..2026-12-08",
+  "total_count": 1,
+  "fetched": 1,
+  "incomplete": false
+ },
+ {
+  "query": "repo:dbt-msft/dbt-sqlserver is:issue label:bug date created:2019-01-01..2026-12-08",
+  "total_count": 6,
+  "fetched": 6,
+  "incomplete": false
+ }
+]

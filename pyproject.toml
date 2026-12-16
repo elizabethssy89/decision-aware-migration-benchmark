@@ -1,0 +1,14 @@
+[project]
+name = "pdv"
+version = "0.1.0"
+description = "Decision-aware validation benchmark for pricing-system cloud migration"
+authors = [{ name = "Suying Song" }]
+requires-python = ">=3.11"
+dependencies = ["dbt-core>=1.10,<2", "dbt-duckdb>=1.9", "duckdb", "pandas", "numpy", "pyyaml", "scipy", "matplotlib"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

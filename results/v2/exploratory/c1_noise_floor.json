@@ -1,0 +1,8 @@
+{
+  "cells": 9930,
+  "replicates": 200,
+  "observed_mean_abs_error": 0.011628415349055059,
+  "expected_mean_abs_error_from_noise": 0.01169020143694719,
+  "registered_threshold": 0.01,
+  "label": "exploratory, post hoc"
+}

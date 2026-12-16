@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.duckdb binary
+# v3 public extracts are hashed in sources.csv and the freeze: store them byte-for-byte
+data/v3/public/** -text

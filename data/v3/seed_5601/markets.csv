@@ -1,0 +1,13 @@
+market_id,market_name,region,disposal_site_id,labor_rate_per_hour,min_monthly_charge
+M01,"Knoxville, TN",PADD2,S01,93.86,50.0
+M02,"Urban Honolulu, HI",PADD5_XCA,S02,113.16,30.0
+M03,"Seattle-Tacoma-Bellevue, WA",PADD5_XCA,S03,157.25,91.77
+M04,"McAllen-Edinburg-Mission, TX",PADD3,S04,70.96,30.36
+M05,"Portland-Vancouver-Hillsboro, OR-WA",PADD5_XCA,S05,137.0,12.63
+M06,"Riverside-San Bernardino-Ontario, CA",PADD5_CA,S06,128.31,26.42
+M07,"Orlando-Kissimmee-Sanford, FL",PADD1C,S07,101.78,36.35
+M08,"Nashville-Davidson--Murfreesboro--Franklin, TN",PADD2,S08,105.16,38.0
+M09,"Albuquerque, NM",PADD3,S09,95.27,41.79
+M10,"North Port-Bradenton-Sarasota, FL",PADD1C,S10,100.88,31.68
+M11,"Sacramento-Roseville-Folsom, CA",PADD5_CA,S11,136.1,58.25
+M12,"Jacksonville, FL",PADD1C,S12,100.24,14.9

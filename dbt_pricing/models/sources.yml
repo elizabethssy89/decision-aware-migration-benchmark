@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: pricing_constants
+      - name: fuel_index
+      - name: materials
+      - name: containers
+      - name: segments
+      - name: markets
+      - name: disposal_rates
+      - name: customers
+      - name: services
