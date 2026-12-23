@@ -83,6 +83,21 @@ given under "Checking the frozen files".
 Each exploratory script in `scripts/` says in its docstring what it tests and where it
 writes.
 
+### Post hoc analyses (added in version 1.1.0)
+
+These analyses were run after the results of both registered studies were known. They are
+exploratory and not part of either registration.
+
+| Analysis | Script | Results |
+|---|---|---|
+| Reconciliation extended with counts of decisions (v2 and v3 faults) | `scripts/explore_decision_reconciliation.py` | `results/exploratory_decision_reconciliation/` |
+| Block-balanced random sample (v3 faults) | `scripts/explore_block_random.py` | `results/v3/exploratory/` |
+| Robustness to the fault mix and the stratum weights | `scripts/explore_robustness.py` | `results/exploratory_robustness.json` |
+
+The first two read the faulted outputs that the v2 and v3 experiments write to `build/`,
+so run those experiments first. The third needs only the files in `results/`. Run them
+from the repository root with `src` and `scripts` on `PYTHONPATH`.
+
 ## Layout
 
 | Path | Role |
@@ -121,4 +136,5 @@ two systems make, reconcile them, and size a random sample of records.
 ## Citation
 
 See `CITATION.cff`. The DOI 10.5281/zenodo.25309284 always resolves to the latest
-version; version 1.0.0 is 10.5281/zenodo.25309285.
+version; version 1.0.0 is 10.5281/zenodo.25309285. Version 1.1.0 adds the post hoc
+analyses and changes no earlier result.

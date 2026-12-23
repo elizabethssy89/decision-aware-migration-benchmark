@@ -86,12 +86,15 @@ key, or replaced by Scopus or Web of Science through a library login, before sub
 
 ## 5. Relevant works and what they change
 
+The entries for Kavuri, Singh, Benoualy et al. and Parkhomenko et al. were checked against
+the full texts on 2026-12-22, and the last three were corrected.
+
 | Work | What it does | Effect on the paper's claims |
 |---|---|---|
 | Kavuri (2026), *IJRPETM* | Layers a classifier on deterministic post-load reconciliation; simulated benchmark with injected invalid records; rule-based reconciliation F1 0.56 vs 0.91 for the hybrid. | Closest to "reconciliation plus a second layer". Compares classifiers by record-level F1, not record sampling at a budget, not decision changes, not registered. Cite. |
-| Singh (2026), *J. Advances in Developmental Research* | Record-level comparator during a legacy/new dual run of insurance billing systems; argues aggregate reconciliation cannot show per-policy correctness. Field experience, no controlled evaluation. | Same motivation as ours. Cite as practice evidence. |
-| Benoualy, Khourdifi & Hafidi (2026), *IJACSA* | Document-store migration evaluated against a generated oracle with seeded faults; value reconciliation through the approved mappings passed 17 of 42 wrong mapping sets. | Independent support for separating consistency from correctness (§3). Cite. |
-| Parkhomenko et al. (2026), *Computer Tools in Education* (in Russian) | Compares dbt tests, Great Expectations, Soda, Deequ and SQL under controlled fault injection; measures time and resources, finds equivalent detection. | Fault injection for data-validation tools exists; it measures cost, not detection differences. Cite. |
+| Singh (2026), *J. Advances in Developmental Research* | Record-level comparator during a legacy/new dual run of insurance billing systems; argues aggregate totals cannot show whether each policy matches between the two systems (parity with the legacy system, not correctness). Field experience, no controlled evaluation; its peak transaction volume is given as both under 5,000 and under 1,000 per day. | Same motivation as ours. Cite as practice evidence. |
+| Benoualy, Khourdifi & Hafidi (2026), *IJACSA* | Document-store migration evaluated against a generated oracle with seeded faults; value reconciliation through the approved mappings exposed none of 42 wrong mapping sets; checks against the target contract caught 25, and 17 passed the whole validation suite. | Independent support for separating consistency from correctness (§3). Cite. |
+| Parkhomenko et al. (2026), *Computer Tools in Education* (in Russian) | Compares dbt tests, Great Expectations, Soda, Deequ and SQL under controlled fault injection; measures detection, time and resources. Tools given comparable rules find the same faults; strategies combining tools across stages flag violations in about 23% of runs, against 13–14% for one tool. "Deequ" is the authors' own SQL reimplementation. | Fault injection for data-validation tools exists. Supports combining checks; does not test reconciliation against record sampling. Cite. |
 | Muhammad et al. (2026), Zenodo replication package | Mutation benchmark of ETL faults that keep per-column statistics but corrupt cross-field relations. | Related; the manuscript is not published and the author list in the record is garbled. Not cited. |
 | Wei & Chen (2014), RTI Press | Checksum-based verification of migrated data. | A reconciliation method (our S1 family). Optional citation. |
 | Homayouni et al. (2019), *Advances in Computers* | Survey of data warehouse testing by the IDEAS authors. | Cite next to the 2018 paper. |

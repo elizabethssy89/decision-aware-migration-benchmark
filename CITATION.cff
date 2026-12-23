@@ -6,8 +6,8 @@ authors:
   - family-names: "Song"
     given-names: "Suying"
     orcid: "https://orcid.org/0009-0002-1156-6432"
-version: "1.0.0"
-date-released: "2026-12-16"
+version: "1.1.0"
+date-released: "2026-12-23"
 doi: "10.5281/zenodo.25309284"
 repository-code: "https://github.com/elizabethssy89/decision-aware-migration-benchmark"
 license:

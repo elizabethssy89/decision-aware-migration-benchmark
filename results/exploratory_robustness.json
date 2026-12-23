@@ -1,0 +1,129 @@
+{
+ "v2": {
+  "pi": 0.7972,
+  "mean_miss_prob": 0.2028,
+  "faultlevel_missed": 80,
+  "n_faults": 400,
+  "cov_s_r": 0.00782,
+  "within": 0.00087,
+  "between": 0.00696,
+  "cov_s_t3": 0.02363,
+  "primary": {
+   "est": -0.0084,
+   "ci": [
+    -0.016,
+    -0.0009
+   ],
+   "n": 400,
+   "tost_p": 0.00134
+  },
+  "op_counts": {
+   "swap_column": 214,
+   "constant": 144,
+   "ror": 33,
+   "join_type": 5,
+   "drop_coalesce": 4
+  },
+  "leave_one_operator_out": {
+   "swap_column": {
+    "est": -0.0,
+    "ci": [
+     -0.0093,
+     0.0093
+    ],
+    "n": 186,
+    "tost_p": 2.18e-05
+   },
+   "constant": {
+    "est": -0.013,
+    "ci": [
+     -0.0219,
+     -0.0041
+    ],
+    "n": 256,
+    "tost_p": 0.0611
+   }
+  },
+  "by_operator_mean": {
+   "constant": -0.0003,
+   "drop_coalesce": 0.0,
+   "join_type": 0.0,
+   "ror": 0.0,
+   "swap_column": -0.0155
+  },
+  "equal_weight_by_family": -0.0053,
+  "by_family_mean": {
+   "constant": -0.0003,
+   "other": 0.0,
+   "swap_column": -0.0155
+  },
+  "low_share_sensitivity": {
+   "0.25": -0.0074,
+   "0.5": -0.0084,
+   "0.75": -0.0095
+  }
+ },
+ "v3": {
+  "pi": 0.7647,
+  "mean_miss_prob": 0.2353,
+  "faultlevel_missed": 137,
+  "n_faults": 600,
+  "cov_s_r": 0.01882,
+  "within": -0.00224,
+  "between": 0.02106,
+  "cov_s_t3": 0.02323,
+  "primary": {
+   "est": 0.0034,
+   "ci": [
+    -0.0036,
+    0.0103
+   ],
+   "n": 600,
+   "tost_p": 1.67e-06
+  },
+  "op_counts": {
+   "swap_column": 310,
+   "constant": 252,
+   "ror": 24,
+   "drop_coalesce": 14
+  },
+  "leave_one_operator_out": {
+   "swap_column": {
+    "est": 0.0023,
+    "ci": [
+     -0.0082,
+     0.0129
+    ],
+    "n": 290,
+    "tost_p": 0.00058
+   },
+   "constant": {
+    "est": 0.0035,
+    "ci": [
+     -0.0033,
+     0.0102
+    ],
+    "n": 348,
+    "tost_p": 1.46e-06
+   }
+  },
+  "by_operator_mean": {
+   "constant": 0.0031,
+   "drop_coalesce": 0.0,
+   "ror": -0.0003,
+   "swap_column": 0.004
+  },
+  "equal_weight_by_family": 0.0023,
+  "by_family_mean": {
+   "constant": 0.0031,
+   "other": -0.0002,
+   "swap_column": 0.004
+  },
+  "low_share_sensitivity": {
+   "0.25": 0.0032,
+   "0.5": 0.0034,
+   "0.75": 0.0035
+  },
+  "H4_consistent_ratio": 0.0538
+ }
+}
